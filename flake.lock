@@ -45,11 +45,11 @@
         "nix-eda": "nix-eda"
       },
       "locked": {
-        "lastModified": 1795739518,
-        "narHash": "sha256-NR1/4hViHBtscReOBDKE33XcUVJFBhQncs7eqbRMbxE=",
+        "lastModified": 1796156987,
+        "narHash": "sha256-2qttWrCb6f5p5WpgrsICQc/97hBj7LE09Oy3u9/w5GM=",
         "owner": "librelane",
         "repo": "librelane",
-        "rev": "68c3e47f86bf7755a50cff9c1bea3f0b99eb0b67",
+        "rev": "46031f40200d4d28768046f62033b1f3a0d2ef35",
         "type": "github"
       },
       "original": {
@@ -66,16 +66,16 @@
         ]
       },
       "locked": {
-        "lastModified": 1795510516,
-        "narHash": "sha256-CakCuFS6oaKwzUummzeW5xp2XFXUqplSEx0syceMYKw=",
+        "lastModified": 1796217300,
+        "narHash": "sha256-ywT8JYynVUZbFRkGlpikT0VArbMNCOSUrvv2m1FQWQE=",
         "owner": "mole99",
         "repo": "librelane_plugin_fabulous",
-        "rev": "89d29dc127c0549cc477853944cc33ff85412e17",
+        "rev": "f6d1093e0bc8ba6104d2e64c21816ab92207b21a",
         "type": "github"
       },
       "original": {
         "owner": "mole99",
-        "ref": "1.18.1",
+        "ref": "1.18.2",
         "repo": "librelane_plugin_fabulous",
         "type": "github"
       }
