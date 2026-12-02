@@ -593,18 +593,22 @@ module fabric_wrapper #(
         .i_Levelsh_enable (1'b0), // active-low, enable levelshifters
 
         // Clock and reset
-        .clk_i (RERAM0_CLK),
-        .rst_i (RERAM0_RST),
+        .wb_clk_i (RERAM0_CLK),
+        .wb_rst_i (RERAM0_RST),
+
+        // Currently unused
+        .user_clk (RERAM0_CLK),
+        .user_rst (RERAM0_RST),
 
         // Command interface
-        .i_cmd_valid (RERAM0_CMD_VALID),
+        .i_cmd_Valid (RERAM0_CMD_VALID),
         .o_cmd_ready (RERAM0_CMD_READY),
         .i_mode (RERAM0_MODE),
         .i_row_index (RERAM0_ROW_INDEX),
         .i_col_index (RERAM0_COL_INDEX),
         .i_pwm_data (RERAM0_PWM_DATA),
         .i_compute_last (RERAM0_COMPUTE_LAST),
-        .i_compute_all_columns (RERAM0_COMPUTE_ALL_COLUMNS),
+        .i_compute_all_column (RERAM0_COMPUTE_ALL_COLUMNS),
 
         // Configuration inputs
         .i_target_set1 (RERAM0_TARGET_SET1),
@@ -681,18 +685,22 @@ module fabric_wrapper #(
         .i_Levelsh_enable (1'b0), // active-low, enable levelshifters
 
         // Clock and reset
-        .clk_i (RERAM1_CLK),
-        .rst_i (RERAM1_RST),
+        .wb_clk_i (RERAM0_CLK),
+        .wb_rst_i (RERAM0_RST),
+        
+        // Currently unused
+        .user_clk (RERAM0_CLK),
+        .user_rst (RERAM0_RST),
 
         // Command interface
-        .i_cmd_valid (RERAM1_CMD_VALID),
+        .i_cmd_Valid (RERAM1_CMD_VALID),
         .o_cmd_ready (RERAM1_CMD_READY),
         .i_mode (RERAM1_MODE),
         .i_row_index (RERAM1_ROW_INDEX),
         .i_col_index (RERAM1_COL_INDEX),
         .i_pwm_data (RERAM1_PWM_DATA),
         .i_compute_last (RERAM1_COMPUTE_LAST),
-        .i_compute_all_columns (RERAM1_COMPUTE_ALL_COLUMNS),
+        .i_compute_all_column (RERAM1_COMPUTE_ALL_COLUMNS),
 
         // Configuration inputs
         .i_target_set1 (RERAM1_TARGET_SET1),
