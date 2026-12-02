@@ -9,7 +9,7 @@
 `default_nettype none
 
 module double_wide_openframe_project_wrapper #(
-    parameter NUM_IOS = 59 // 63
+    parameter NUM_IOS = 63 // 59/63
 )(
 `ifdef USE_POWER_PINS
     inout wire vddio,
@@ -29,20 +29,20 @@ module double_wide_openframe_project_wrapper #(
 `endif
 
     // Frame power-on / master reset
-    // input  porb_h,      // power-on reset, sense inverted, 3.3V domain
-    // input  por_l,       // power-on reset, noninverted, 1.8V domain
-    // input  porb_l,      // power-on reset, sense inverted, 1.8V domain
-    // input  resetb_h,    // master reset, sense inverted, 3.3V domain
-    // input  resetb_l,    // master reset, sense inverted, 1.8V domain
+    input  porb_h,      // power-on reset, sense inverted, 3.3V domain
+    input  por_l,       // power-on reset, noninverted, 1.8V domain
+    input  porb_l,      // power-on reset, sense inverted, 1.8V domain
+    input  resetb_h,    // master reset, sense inverted, 3.3V domain
+    input  resetb_l,    // master reset, sense inverted, 1.8V domain
 
     // User project ID, programmed in the frame's user_id_programming block
-    // input  [31:0] mask_rev,
+    input  [31:0] mask_rev,
 
     // GPIO data (gpio_in_h is 3.3V domain; everything else is 1.8V)
     input  [NUM_IOS-1:0] gpio_in,
     input  [NUM_IOS-1:0] gpio_in_h,
-    // input  [NUM_IOS-1:0] gpio_loopback_one,
-    // input  [NUM_IOS-1:0] gpio_loopback_zero,
+    input  [NUM_IOS-1:0] gpio_loopback_one,
+    input  [NUM_IOS-1:0] gpio_loopback_zero,
     output [NUM_IOS-1:0] gpio_out,
     output [NUM_IOS-1:0] gpio_oeb,
     output [NUM_IOS-1:0] gpio_inp_dis,
