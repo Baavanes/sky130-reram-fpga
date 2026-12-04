@@ -33,7 +33,7 @@ The wrapper connects the analog bias and programming rails for both macros to
 
 The `classic_fabric_reram` FPGA fabric uses tiles from the [fabulous-tiles](https://github.com/mole99/fabulous-tiles) tile library and can be found under `fabrics/`
 The fabric is implemented with LibreLane using the FABulous plugin for LibreLane: [librelane_plugin_fabulous](https://github.com/mole99/librelane_plugin_fabulous).
-See below for more information about stitching the fabric. 
+See below for more information about stitching the fabric
 
 ## Requirements
 
