@@ -1,0 +1,50 @@
+VCC_SNEAK pad routing and tap-cell diffusion
+4 December 2026
+
+VCC_SNEAK routing
+The previous parallel-routing wrapper is the base of this update.
+OpenFrame analog_io[55] is the dedicated VCC_SNEAK pad in the updated
+wrapper. The two branches from this pad reach both ReRAM instances and
+land on the released macro's met3 access shapes. The corresponding RTL
+now connects the signal through the wrapper, chip_core and fabric_wrapper.
+
+The added long met4 and met5 conductors are 2.00 um wide. The met3 pad
+fanout is 0.48 um wide. The edge gaps are 1.00 um on met3 and met4 and
+1.80 um on met5. Each branch uses its own pad via. The macro end has
+eight additional 4 by 3 via3 arrays with 96 verified 0.20 um cuts.
+The DEF changed only analog_io[55] and its new NDR.
+
+Tap-cell diffusion
+The tap_diffusion GDS was made by reproducing the reported diffusion copy
+on the routed wrapper. The donor is scs130hd_tapvpwrvgnd_1 from the
+supplied full-device ReRAM GDS. Its two diffusion polygons exactly match
+the two tap footprints and the rest of the drawing geometry in the 18
+matching wrapper and fabric tap cell definitions. The copy adds 36 layer
+65/20 boundaries. Existing tap geometry, structure references, and all
+other GDS records are preserved. This is a GDS post-stream operation.
+The original standard-cell source files were untouched.
+
+OpenLane DRC
+OpenLane 2.3.10 KLayout.DRC and Checker.KLayoutDRC completed with
+zero markers on the combined IP GDS. The run used SKY130A PDK revision
+2fdf40d5736413bb321c31418462aefc17b919b8. Reported latch-up and OVL
+closure comes from the user's earlier PVS run. The new run used the
+OpenLane SKY130 deck.
+
+Connectivity and views
+The LEF-to-DEF comparison and Magic-extracted SPICE each confirm all
+22 required analog pad assignments. Raw Magic overlap feedback grew by
+295 rectangles, all at the verified VCC_SNEAK landings where the abstract
+met3 obstruction covers the intended port access. The physical route and
+via checks use the final streamed geometry and the full-device macro
+reference. Icarus Verilog elaborated the updated wrapper chain with the ReRAM
+interface header. Netgen reported zero parsed LVS errors. Its raw
+report contains the same two ReRAM black-box matching findings as the
+baseline. The pad connects to the independent VCC_SNEAK bias.
+
+The integration GDS with .tap_diffusion.gds includes both changes.
+The .tap_diffusion.openlane_ip.gds is its IP-layout export with the
+placement boundary drawing removed. The original route-only GDS
+retains the source tap cells and is provided alongside the combined GDS.
+The DEF, ODB and powered netlist describe the routing checkpoint. The
+tap diffusion change lives in the combined GDS.

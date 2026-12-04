@@ -30,6 +30,8 @@ The RERAM_CIM_32x32 primitives are connected to the `sky130_bmlabs_reram__cim32x
 The wrapper connects the analog bias and programming rails for both macros to
 `analog_io[45]` through `analog_io[55]`. Pad `analog_io[55]` is the independent
 `VCC_SNEAK` bias. Use the operating value specified by the macro owner.
+The [verified wrapper layout bundle](layout/vcc-sneak/README.md) contains the
+combined GDS and routed DEF.
 
 The `classic_fabric_reram` FPGA fabric uses tiles from the [fabulous-tiles](https://github.com/mole99/fabulous-tiles) tile library and can be found under `fabrics/`
 The fabric is implemented with LibreLane using the FABulous plugin for LibreLane: [librelane_plugin_fabulous](https://github.com/mole99/librelane_plugin_fabulous).
