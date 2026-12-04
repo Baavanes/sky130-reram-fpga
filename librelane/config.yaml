@@ -45,17 +45,18 @@ PDN_CORE_RING: true
 
 #GRT_ALLOW_CONGESTION: true
 
-#NON_DEFAULT_RULES:
-#  # 3 times the width and spacing
-#  NDR_3W_3S:
-#    width: ["*3"]
-#    spacing: ["*3"]
-
-#DRT_ASSIGN_NDR:
-#  "analog_": NDR_analog
-
-#DRT_DISABLE_AUTO_TAPER:
-#- "analog_"
+# Keep the analog trunks wide while allowing the router to enter the
+# narrower ChipFoundry pad-template pins.
+NON_DEFAULT_RULES:
+  NDR_analog:
+    width: ["met3", "1.30", "met4", "1.60", "met5", "1.60"]
+    spacing: ["*1"]
+  NDR_vcc_sneak:
+    width: ["met3", "0.48", "met4", "2.00", "met5", "2.00"]
+    spacing: ["*1"]
+DRT_ASSIGN_NDR:
+  '^analog_io\[55\]$': NDR_vcc_sneak
+  '^analog_io\[(4[5-9]|5[0-4])\]$': NDR_analog
 
 # Analog traces for internal project
 #RSZ_DONT_TOUCH_RX: "analog_"

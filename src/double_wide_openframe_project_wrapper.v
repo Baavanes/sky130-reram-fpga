@@ -90,18 +90,6 @@ module double_wide_openframe_project_wrapper #(
     wire [18*2-1:0] fabric_io_out_o;
     wire [18*2-1:0] fabric_io_oe_o;
 
-    // Analog
-    wire analog_Iref;
-    wire analog_Vcc_read;
-    wire analog_Vcomp;
-    wire analog_Bias_comp2;
-    wire analog_Vcc_wl_read;
-    wire analog_Vcc_wl_set;
-    wire analog_Vbias;
-    wire analog_Vcc_wl_reset;
-    wire analog_Vcc_set;
-    wire analog_dc_bias;
-
     // gpio_in
   
     assign fpga_clk_i  = gpio_in[0];
@@ -200,19 +188,6 @@ module double_wide_openframe_project_wrapper #(
     assign gpio_analog_sel  = {NUM_IOS{1'b0}};
     assign gpio_analog_pol  = {NUM_IOS{1'b0}};
     
-    // Analog
-
-    assign analog_Iref          = analog_io[45];
-    assign analog_Vcc_read      = analog_io[46];
-    assign analog_Vcomp         = analog_io[47];
-    assign analog_Bias_comp2    = analog_io[48];
-    assign analog_Vcc_wl_read   = analog_io[49];
-    assign analog_Vcc_wl_set    = analog_io[50];
-    assign analog_Vbias         = analog_io[51];
-    assign analog_Vcc_wl_reset  = analog_io[52];
-    assign analog_Vcc_set       = analog_io[53];
-    assign analog_dc_bias       = analog_io[54];
-
     chip_core chip_core (
       // FPGA
       .fpga_clk_i     (fpga_clk_i),
@@ -247,16 +222,18 @@ module double_wide_openframe_project_wrapper #(
       .fabric_io_oe_o     (fabric_io_oe_o),
       
       // Analog
-      .analog_Iref          (analog_Iref),
-      .analog_Vcc_read      (analog_Vcc_read),
-      .analog_Vcomp         (analog_Vcomp),
-      .analog_Bias_comp2    (analog_Bias_comp2),
-      .analog_Vcc_wl_read   (analog_Vcc_wl_read),
-      .analog_Vcc_wl_set    (analog_Vcc_wl_set),
-      .analog_Vbias         (analog_Vbias),
-      .analog_Vcc_wl_reset  (analog_Vcc_wl_reset),
-      .analog_Vcc_set       (analog_Vcc_set),
-      .analog_dc_bias       (analog_dc_bias)
+      // Analog pad signals are bidirectional.
+      .analog_Iref          (analog_io[45]),
+      .analog_Vcc_read      (analog_io[46]),
+      .analog_Vcomp         (analog_io[47]),
+      .analog_Bias_comp2    (analog_io[48]),
+      .analog_Vcc_wl_read   (analog_io[49]),
+      .analog_Vcc_wl_set    (analog_io[50]),
+      .analog_Vbias         (analog_io[51]),
+      .analog_Vcc_wl_reset  (analog_io[52]),
+      .analog_Vcc_set       (analog_io[53]),
+      .analog_dc_bias       (analog_io[54]),
+      .analog_VCC_SNEAK     (analog_io[55])
   );
     
 

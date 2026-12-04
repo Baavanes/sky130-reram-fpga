@@ -36,7 +36,8 @@ module fabric_wrapper #(
     inout wire analog_Vbias,
     inout wire analog_Vcc_wl_reset,
     inout wire analog_Vcc_set,
-    inout wire analog_dc_bias
+    inout wire analog_dc_bias,
+    inout wire analog_VCC_SNEAK
 );
 
     // Clock and reset
@@ -652,8 +653,8 @@ module fabric_wrapper #(
         .ScanOutCC (),
         .TM ('0),
 
-        // Analog-pad pins; route on met3 with a matching-or-wider 1.30 um NDR
-        /*.Iref (analog_Iref),                  // 100 uA current reference
+        // Analog bias and programming rails from the dedicated pad connections.
+        .Iref (analog_Iref),                  // 100 uA current reference
         .Vcc_read (analog_Vcc_read),          // 0.3 V read rail
         .Vcomp (analog_Vcomp),                // 0.6 V comparator/reference bias
         .Bias_comp2 (analog_Bias_comp2),      // 0.6 V comparator bias
@@ -662,19 +663,8 @@ module fabric_wrapper #(
         .Vbias (analog_Vbias),                // 1.8 V analog bias
         .Vcc_wl_reset (analog_Vcc_wl_reset),  // 2.6 V wordline reset rail
         .Vcc_set (analog_Vcc_set),            // 3.3 V array set rail
-        .dc_bias (analog_dc_bias)*/             // externally driven; value is design-specific
-        
-        // Analog-pad pins; route on met3 with a matching-or-wider 1.30 um NDR
-        .Iref (),           // 100 uA current reference
-        .Vcc_read (),       // 0.3 V read rail
-        .Vcomp (),          // 0.6 V comparator/reference bias
-        .Bias_comp2 (),     // 0.6 V comparator bias
-        .Vcc_wl_read (),    // 0.7 V wordline read rail
-        .Vcc_wl_set (),     // 1.8 V wordline set rail
-        .Vbias (),          // 1.8 V analog bias
-        .Vcc_wl_reset (),   // 2.6 V wordline reset rail
-        .Vcc_set (),        // 3.3 V array set rail
-        .dc_bias ()         // externally driven; value is design-specific
+        .VCC_SNEAK (analog_VCC_SNEAK),        // externally driven sneak-path bias
+        .dc_bias (analog_dc_bias)             // externally driven; value is design-specific
         
     );
 
@@ -744,8 +734,8 @@ module fabric_wrapper #(
         .ScanOutCC (),
         .TM ('0),
 
-        // Analog-pad pins; route on met3 with a matching-or-wider 1.30 um NDR
-        /*.Iref (analog_Iref),                  // 100 uA current reference
+        // Analog bias and programming rails from the dedicated pad connections.
+        .Iref (analog_Iref),                  // 100 uA current reference
         .Vcc_read (analog_Vcc_read),          // 0.3 V read rail
         .Vcomp (analog_Vcomp),                // 0.6 V comparator/reference bias
         .Bias_comp2 (analog_Bias_comp2),      // 0.6 V comparator bias
@@ -754,19 +744,8 @@ module fabric_wrapper #(
         .Vbias (analog_Vbias),                // 1.8 V analog bias
         .Vcc_wl_reset (analog_Vcc_wl_reset),  // 2.6 V wordline reset rail
         .Vcc_set (analog_Vcc_set),            // 3.3 V array set rail
-        .dc_bias (analog_dc_bias)*/             // externally driven; value is design-specific
-        
-        // Analog-pad pins; route on met3 with a matching-or-wider 1.30 um NDR
-        .Iref (),           // 100 uA current reference
-        .Vcc_read (),       // 0.3 V read rail
-        .Vcomp (),          // 0.6 V comparator/reference bias
-        .Bias_comp2 (),     // 0.6 V comparator bias
-        .Vcc_wl_read (),    // 0.7 V wordline read rail
-        .Vcc_wl_set (),     // 1.8 V wordline set rail
-        .Vbias (),          // 1.8 V analog bias
-        .Vcc_wl_reset (),   // 2.6 V wordline reset rail
-        .Vcc_set (),        // 3.3 V array set rail
-        .dc_bias ()         // externally driven; value is design-specific
+        .VCC_SNEAK (analog_VCC_SNEAK),        // externally driven sneak-path bias
+        .dc_bias (analog_dc_bias)             // externally driven; value is design-specific
     );
 
 endmodule
