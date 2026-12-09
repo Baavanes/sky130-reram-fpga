@@ -79,5 +79,13 @@ detects its relevant failures through `ERROR_VALID` and the two exposed bits,
 but preserving every three-bit code (notably `3'b100` and `3'b101`) requires a
 separate primitive/tile-interface update.
 
+## December tapeout verification
 
-
+Yosys 0.70 and nextpnr placed the two ReRAM primitives at their assigned
+sites and generated a 35,304-byte bitstream with SHA-256
+`8271e5c8b07f6b5b1a41856c84b3c3d7717915146a618fbdc00b04e4387806aa`.
+The RTL and synthesized-design smoke tests passed for both selections.
+A programmed-fabric simulation fed this bitstream to `fabric_config`
+and checked both SET/RESET sequences. Command counts were 2/0 after
+selecting macro 0 and 2/2 after subsequently selecting macro 1. This
+test used the behavioral ReRAM models at the hard-macro boundaries.
