@@ -23,13 +23,13 @@ This design was developed in collaboration with BM Labs, with the tapeout sponso
 | [`user_designs/`](user_designs/) | Synthesizable FPGA examples, including the two-macro SET/RESET smoke test |
 | [`tb/`](tb/) | Fabric, chip, and standalone regressions |
 | [`librelane/`](librelane/) | Physical flow configuration, pad template, and power routing setup |
-| [`layout/`](layout/) | Published December tapeout GDS and its connectivity and DRC reports |
+| [`layout/`](layout/) | Routed wrapper views, connectivity checks, and signoff reports |
 
-**Layout status.** The current RTL includes independent scan pads and
-level-shifter muxes. The published December GDS and its verification
-reports describe the prior routed revision. The new controls still need
-wrapper place-and-route and physical verification. See
-[December layout verification](layout/december-tapeout.md).
+**Layout status.** The published wrapper includes independent scan pads
+and level-shifter muxes from RTL commit `6d83aef`. Detailed routing,
+KLayout DRC, and wrapper LVS passed. Antenna, maximum-slew, and
+maximum-capacitance violations remain open for signoff.
+[Wrapper views and verification](layout/december-tapeout.md).
 
 ## FPGA resources
 

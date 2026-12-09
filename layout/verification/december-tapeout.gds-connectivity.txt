@@ -1,0 +1,60 @@
+PASS analog_io[45] Iref: pad=5138 macro0={5138} macro1={5138}
+  Macro 0 via3 cuts within met3 pin rectangles (µm): {(0.2, 0.2): 24}
+  Macro 1 via3 cuts within met3 pin rectangles (µm): {(0.2, 0.2): 24}
+PASS analog_io[46] Vcc_read: pad=4839 macro0={4839} macro1={4839}
+  Macro 0 via3 cuts within met3 pin rectangles (µm): {(0.2, 0.2): 72}
+  Macro 1 via3 cuts within met3 pin rectangles (µm): {(0.2, 0.2): 72}
+PASS analog_io[47] Vcomp: pad=4498 macro0={4498} macro1={4498}
+  Macro 0 via3 cuts within met3 pin rectangles (µm): {(0.2, 0.2): 48}
+  Macro 1 via3 cuts within met3 pin rectangles (µm): {(0.2, 0.2): 48}
+PASS analog_io[48] Bias_comp2: pad=3728 macro0={3728} macro1={3728}
+  Macro 0 via3 cuts within met3 pin rectangles (µm): {(0.2, 0.2): 24}
+  Macro 1 via3 cuts within met3 pin rectangles (µm): {(0.2, 0.2): 24}
+PASS analog_io[49] Vcc_wl_read: pad=12 macro0={12} macro1={12}
+  Macro 0 via3 cuts within met3 pin rectangles (µm): {(0.2, 0.2): 48}
+  Macro 1 via3 cuts within met3 pin rectangles (µm): {(0.2, 0.2): 48}
+PASS analog_io[50] Vcc_wl_set: pad=14 macro0={14} macro1={14}
+  Macro 0 via3 cuts within met3 pin rectangles (µm): {(0.2, 0.2): 72}
+  Macro 1 via3 cuts within met3 pin rectangles (µm): {(0.2, 0.2): 72}
+PASS analog_io[51] Vbias: pad=6 macro0={6} macro1={6}
+  Macro 0 via3 cuts within met3 pin rectangles (µm): {(0.2, 0.2): 24}
+  Macro 1 via3 cuts within met3 pin rectangles (µm): {(0.2, 0.2): 24}
+PASS analog_io[52] Vcc_wl_reset: pad=7 macro0={7} macro1={7}
+  Macro 0 via3 cuts within met3 pin rectangles (µm): {(0.2, 0.2): 48}
+  Macro 1 via3 cuts within met3 pin rectangles (µm): {(0.2, 0.2): 48}
+PASS analog_io[53] Vcc_set: pad=31 macro0={31} macro1={31}
+  Macro 0 via3 cuts within met3 pin rectangles (µm): {(0.2, 0.2): 72}
+  Macro 1 via3 cuts within met3 pin rectangles (µm): {(0.2, 0.2): 72}
+PASS analog_io[54] dc_bias: pad=44 macro0={44} macro1={44}
+  Macro 0 via3 cuts within met3 pin rectangles (µm): {(0.2, 0.2): 24}
+  Macro 1 via3 cuts within met3 pin rectangles (µm): {(0.2, 0.2): 24}
+PASS analog_io[55] VCC_SNEAK: pad=10 macro0={10} macro1={10}
+  Macro 0 via3 cuts within met3 pin rectangles (µm): {(0.2, 0.2): 252}
+  Macro 1 via3 cuts within met3 pin rectangles (µm): {(0.2, 0.2): 252}
+PASS analog_io[56] Vbias_res: pad=59 macro0={59} macro1={59}
+  Macro 0 via3 cuts within met3 pin rectangles (µm): {(0.2, 0.2): 24}
+  Macro 1 via3 cuts within met3 pin rectangles (µm): {(0.2, 0.2): 24}
+PASS vddio: 4 pad accesses, components=[198, 198, 198, 198]
+PASS vssio: 8 pad accesses, components=[8, 8, 8, 8, 8, 8, 8, 8]
+PASS vccd: 2 pad accesses, components=[199, 199]
+PASS vssd: 4 pad accesses, components=[5, 5, 5, 5]
+PASS vdda: 4 pad accesses, components=[9, 9, 9, 9]
+PASS vssa: 4 pad accesses, components=[4, 4, 4, 4]
+PASS vdda1: 4 pad accesses, components=[11, 11, 11, 11]
+PASS vssa1: 6 pad accesses, components=[3, 3, 3, 3, 3, 3]
+PASS vccd1: 3 pad accesses, components=[203, 203, 203]
+PASS vssd1: 3 pad accesses, components=[202, 202, 202]
+PASS vdda2: 2 pad accesses, components=[2, 2]
+PASS vssa2: 2 pad accesses, components=[1, 1]
+PASS vccd2: 3 pad accesses, components=[201, 201, 201]
+PASS vssd2: 3 pad accesses, components=[200, 200, 200]
+PASS macro 0 VDDC1 to vccd1: {203}
+PASS macro 1 VDDC1 to vccd1: {203}
+PASS macro 0 VDDC2 to vccd2: {201}
+PASS macro 1 VDDC2 to vccd2: {201}
+PASS macro 0 VDDA1 to vdda: {9}
+PASS macro 1 VDDA1 to vdda: {9}
+PASS macro 0 VDDA2 to vdda1: {11}
+PASS macro 1 VDDA2 to vdda1: {11}
+PASS macro 0 VSS to vssd1: {202}
+PASS macro 1 VSS to vssd1: {202}

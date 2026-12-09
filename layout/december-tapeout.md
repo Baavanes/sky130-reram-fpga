@@ -1,18 +1,22 @@
 # December tapeout wrapper layout
 
-The integration file is [double_wide_openframe_project_wrapper.gds](double_wide_openframe_project_wrapper.gds),
-the GDS uploaded in commit `f7528ad`. Its top cell is
-`double_wide_openframe_project_wrapper` and its SHA-256 is
-`f21d0b8bac41c7562f978e1dbeaf3116fd3040535268b617e4e6133b203db33b`.
+This build uses wrapper RTL commit `6d83aef2a885d17dcb088774a09340166aeb25ca`, the pinned ReRAM IP commit `42f3ef9350f88982aaf2a7585f78a132b7e7c25a`, and SKY130A PDK revision `2fdf40d5736413bb321c31418462aefc17b919b8`. The top cell is `double_wide_openframe_project_wrapper`. The GDS SHA-256 is `acb4a317eeb0462082e49719878cacc46bbe5c2b8de7d3014b60dc343179397c`.
 
-This GDS predates the independent scan pads and level-shifter source muxes
-in the current wrapper RTL. The checks below apply to the uploaded GDS.
+| View | File |
+|---|---|
+| GDS | [Wrapper GDS](double_wide_openframe_project_wrapper.gds) |
+| LEF | [Wrapper LEF](double_wide_openframe_project_wrapper.lef) |
+| DEF | [Routed DEF](double_wide_openframe_project_wrapper.def) |
+| OpenDB | [Gzip-compressed routed database](double_wide_openframe_project_wrapper.odb.gz) |
+| Verilog | [Netlists and header](netlist/) |
+| Liberty | [Nine timing corners](lib/) |
+| Constraints | [Post-route SDC](double_wide_openframe_project_wrapper.sdc) |
 
 ## Connectivity review
 
-KLayout connectivity tracing followed the wrapper metal, via cuts, and
-buffer and tie-cell pins to the ReRAM and FPGA macro terminals. Both ReRAM
-instances matched the following pad map.
+Both ReRAM macros use the direct interface and share the clock and reset from FPGA tile `X20Y6/A`. The routed database confirms the separate scan and test-mode GPIOs and the independent level-shifter source muxes. The pad assignments are in the [wrapper README](../README.md#per-macro-scan-and-level-shifter-controls). [Routed connectivity report](verification/december-tapeout.routed-connectivity.txt)
+
+GDS extraction confirmed separate power and ground components for all 52 ChipFoundry supply-pad accesses. It also verified that each shared analog pad reaches both macros and that their met4-to-met3 landings use the preserved 0.2 × 0.2 µm via cuts. [GDS connectivity report](verification/december-tapeout.gds-connectivity.txt)
 
 | Pad | ReRAM pin |
 |---|---|
@@ -29,20 +33,13 @@ instances matched the following pad map.
 | `analog_io[55]` | `VCC_SNEAK` |
 | `analog_io[56]` | `Vbias_res` |
 
-The review matched 154 FPGA-connected pin bits and 77 tie-low bits per
-ReRAM instance. Both receive their clocks and resets from the FPGA tile
-`X20Y6` through the wrapper buffers. The supply connections match
-`PDN_MACRO_CONNECTIONS` in [the LibreLane config](../librelane/config.yaml).
+## Physical flow checks
 
-## OpenLane DRC
+- OpenROAD detailed routing reported zero violations, and the disconnected-pin checker passed.
+- Magic and KLayout stream-out matched in the XOR check. Full-wrapper KLayout DRC reported zero markers with FEOL, BEOL, off-grid, and seal checks enabled. [DRC marker database](verification/december-tapeout.drc.lyrdb)
+- Netgen wrapper LVS reported zero errors. The timing check reported zero setup and hold violations in nine corners. [LVS report](verification/december-tapeout.lvs.rpt) · [Flow metrics](verification/december-tapeout.metrics.json)
+- OpenROAD reports antenna violations on 28 nets. The worst timing corner reports 2,226 maximum-slew and 736 maximum-capacitance violations. The ReRAM layouts are black-box integration views. Device-level verification and foundry signoff remain open. [Antenna report](verification/december-tapeout.antenna.rpt)
 
-OpenLane 2.3.10 with SKY130A PDK revision
-`2fdf40d5736413bb321c31418462aefc17b919b8` reported zero markers on
-the exact GDS checksum above. The run enabled FEOL, BEOL, off-grid, and seal
-checks with `sky130A_mr.drc`. The
-[KLayout report](verification/december-tapeout.drc.lyrdb) contains the result.
+The LibreLane run used inward pin extensions on the ChipFoundry template, protected the analog nets from digital buffering, and seeded the verified analog routes and power-pad feeds before signal routing. The two temporary met5 routing blockages were removed from the post-route database before IR-drop analysis. [Run configuration](../librelane/config.dw-inward.yaml) · [Pin template](../librelane/pin_template_inward_access.def)
 
-The [earlier VCC_SNEAK bundle](vcc-sneak/README.md) contains the routed DEF
-and reports for the previous layout. The uploaded GDS uses black-box ReRAM
-layouts. Its matching routed DEF, device-level LVS, and foundry signoff
-remain pending.
+The earlier integration GDS and its corresponding report are available in [the previous layout revision](https://github.com/Baavanes/sky130-reram-fpga/tree/795b41ab3a84154ec0bcb052f60deea425bd2514/layout).

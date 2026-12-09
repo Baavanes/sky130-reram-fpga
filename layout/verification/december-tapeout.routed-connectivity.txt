@@ -1,0 +1,20 @@
+OpenROAD 26Q4 
+Features included (+) or not (-): +GPU +GUI +Python
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[WARNING ORD-0039] .openroad ignored with -python
+Macro 0 scan GPIOs, FPGA/GPIO mux, shared clock/reset, and direct select checked
+Macro 1 scan GPIOs, FPGA/GPIO mux, shared clock/reset, and direct select checked
+Analog GPIO 45 Iref reaches both macros
+Analog GPIO 46 Vcc_read reaches both macros
+Analog GPIO 47 Vcomp reaches both macros
+Analog GPIO 48 Bias_comp2 reaches both macros
+Analog GPIO 49 Vcc_wl_read reaches both macros
+Analog GPIO 50 Vcc_wl_set reaches both macros
+Analog GPIO 51 Vbias reaches both macros
+Analog GPIO 52 Vcc_wl_reset reaches both macros
+Analog GPIO 53 Vcc_set reaches both macros
+Analog GPIO 54 dc_bias reaches both macros
+Analog GPIO 55 VCC_SNEAK reaches both macros
+Analog GPIO 56 Vbias_res reaches both macros
+PASS /scratch/postroute-checkpoint/double_wide_openframe_project_wrapper.odb (routed database)
