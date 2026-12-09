@@ -5,6 +5,9 @@ the GDS uploaded in commit `f7528ad`. Its top cell is
 `double_wide_openframe_project_wrapper` and its SHA-256 is
 `f21d0b8bac41c7562f978e1dbeaf3116fd3040535268b617e4e6133b203db33b`.
 
+This GDS predates the independent scan pads and level-shifter source muxes
+in the current wrapper RTL. The checks below apply to the uploaded GDS.
+
 ## Connectivity review
 
 KLayout connectivity tracing followed the wrapper metal, via cuts, and

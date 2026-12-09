@@ -26,6 +26,15 @@ module fabric_wrapper #(
     output logic       fabric_warmboot_trigger_o,
     output logic [3:0] fabric_warmboot_slot_o,
     
+    // ReRAM interface selection and per-macro test and level-shifter controls.
+    input  wire       reram_interface_sel_i,
+    input  wire [1:0] reram_levelsh_enable_i,
+    input  wire [1:0] reram_scan_in_cc_i,
+    input  wire [1:0] reram_scan_in_dl_i,
+    input  wire [1:0] reram_scan_in_dr_i,
+    output wire [1:0] reram_scan_out_cc_o,
+    input  wire [1:0] reram_tm_i,
+
     // Analog
     inout wire analog_Iref,
     inout wire analog_Vcc_read,
@@ -591,8 +600,8 @@ module fabric_wrapper #(
     (* keep *) sky130_bmlabs_reram__cim32x32 reram_0 (
 
         // Interface ownership and level-shifter control
-        .interface_sel (1'b0), // select direct interface
-        .i_Levelsh_enable (1'b0), // active-low, enable levelshifters
+        .interface_sel (reram_interface_sel_i),
+        .i_Levelsh_enable (reram_levelsh_enable_i[0]),
 
         // Clock and reset
         .wb_clk_i (RERAM0_CLK),
@@ -648,11 +657,11 @@ module fabric_wrapper #(
         .wbs_ack_o (),
 
         // Scan and test pins
-        .ScanInCC ('0),
-        .ScanInDL ('0),
-        .ScanInDR ('0),
-        .ScanOutCC (),
-        .TM ('0),
+        .ScanInCC (reram_scan_in_cc_i[0]),
+        .ScanInDL (reram_scan_in_dl_i[0]),
+        .ScanInDR (reram_scan_in_dr_i[0]),
+        .ScanOutCC (reram_scan_out_cc_o[0]),
+        .TM (reram_tm_i[0]),
 
         // Analog bias and programming rails from the dedicated pad connections.
         .Iref (analog_Iref),                  // 100 uA current reference
@@ -673,8 +682,8 @@ module fabric_wrapper #(
     (* keep *) sky130_bmlabs_reram__cim32x32 reram_1 (
 
         // Interface ownership and level-shifter control
-        .interface_sel (1'b0), // select direct interface
-        .i_Levelsh_enable (1'b0), // active-low, enable levelshifters
+        .interface_sel (reram_interface_sel_i),
+        .i_Levelsh_enable (reram_levelsh_enable_i[1]),
 
         // Clock and reset
         .wb_clk_i (RERAM0_CLK),
@@ -730,11 +739,11 @@ module fabric_wrapper #(
         .wbs_ack_o (),
 
         // Scan and test pins
-        .ScanInCC ('0),
-        .ScanInDL ('0),
-        .ScanInDR ('0),
-        .ScanOutCC (),
-        .TM ('0),
+        .ScanInCC (reram_scan_in_cc_i[1]),
+        .ScanInDL (reram_scan_in_dl_i[1]),
+        .ScanInDR (reram_scan_in_dr_i[1]),
+        .ScanOutCC (reram_scan_out_cc_o[1]),
+        .TM (reram_tm_i[1]),
 
         // Analog bias and programming rails from the dedicated pad connections.
         .Iref (analog_Iref),                  // 100 uA current reference

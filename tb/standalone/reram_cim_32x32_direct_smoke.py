@@ -142,7 +142,6 @@ async def run_smoke_sequence(dut, target):
     status = {
         "pass": int(getattr(dut, "pass").value),
         "fail": int(dut.fail.value),
-        "failure_code": int(dut.failure_code.value),
         "accepted_count": int(dut.accepted_count.value),
         "result_count": int(dut.result_count.value),
         "set_mode": int(dut.set_result_mode.value),
@@ -156,6 +155,8 @@ async def run_smoke_sequence(dut, target):
     # this FPGA test harness within the available I/O count.
     controller = getattr(dut, "i_controller", None)
     if controller is not None:
+        status["failure_code"] = int(controller.failure_code_o.value)
+        assert status["failure_code"] == 0
         status["set_raw"] = int(controller.set_auto_result_o.value)
         status["reset_raw"] = int(controller.reset_auto_result_o.value)
         status["set_count"] = status["set_raw"] & 0x3FFF
@@ -165,7 +166,6 @@ async def run_smoke_sequence(dut, target):
     assert busy_seen, "busy never asserted"
     assert status["pass"] == 1
     assert status["fail"] == 0
-    assert status["failure_code"] == 0
     assert status["accepted_count"] == 2
     assert status["result_count"] == 2
     assert status["set_mode"] == 0b11

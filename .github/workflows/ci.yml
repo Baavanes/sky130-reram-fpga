@@ -220,6 +220,8 @@ jobs:
         uses: ./.github/actions/build_nix
         with:
           nix_system: x86_64-linux
+      - name: Test OpenFrame ReRAM control wiring
+        run: nix develop --command make test-openframe-controls
       - name: Check Nix
         run: |
           sudo du -hs /nix/store/* | sort -h | tail -n 10
@@ -264,7 +266,7 @@ jobs:
           ! grep failure tb/sim_build/results.xml
       - name: Run RTL simulation (all_zeros)
         run: |
-          TESTCASE=all_ones nix develop --command bash -c "cd tb; python3 chip_top_tb.py"
+          TESTCASE=all_zeros nix develop --command bash -c "cd tb; python3 chip_top_tb.py"
           # cocotb also returns 0 upon failure
           # check the simulation results
           ! grep failure tb/sim_build/results.xml

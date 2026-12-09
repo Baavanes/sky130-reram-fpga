@@ -7,8 +7,8 @@
 reg [1023:0] firmware_file;
 module chip_top_tb;
 
-    // Signal pads
-    parameter NUM_FPGA_PADS = 36;
+    localparam NUM_GPIO = 63;
+    localparam NUM_FPGA_PADS = 28;
 
     /*initial begin
         `ifdef DUMP_WAVEFORMS
@@ -34,23 +34,23 @@ module chip_top_tb;
     wire vssd2;
     `endif
 
-    wire [58:0] gpio_in;
-    wire [58:0] gpio_in_h;
-    wire [58:0] gpio_out;
-    wire [58:0] gpio_oeb;
-    wire [58:0] gpio_inp_dis;
-    wire [58:0] gpio_ib_mode_sel;
-    wire [58:0] gpio_vtrip_sel;
-    wire [58:0] gpio_slow_sel;
-    wire [58:0] gpio_holdover;
-    wire [58:0] gpio_analog_en;
-    wire [58:0] gpio_analog_sel;
-    wire [58:0] gpio_analog_pol;
-    wire [58:0] gpio_dm0;
-    wire [58:0] gpio_dm1;
-    wire [58:0] gpio_dm2;
-    wire [58:0] analog_io;
-    wire [58:0] analog_noesd_io;
+    wire [NUM_GPIO-1:0] gpio_in;
+    wire [NUM_GPIO-1:0] gpio_in_h;
+    wire [NUM_GPIO-1:0] gpio_out;
+    wire [NUM_GPIO-1:0] gpio_oeb;
+    wire [NUM_GPIO-1:0] gpio_inp_dis;
+    wire [NUM_GPIO-1:0] gpio_ib_mode_sel;
+    wire [NUM_GPIO-1:0] gpio_vtrip_sel;
+    wire [NUM_GPIO-1:0] gpio_slow_sel;
+    wire [NUM_GPIO-1:0] gpio_holdover;
+    wire [NUM_GPIO-1:0] gpio_analog_en;
+    wire [NUM_GPIO-1:0] gpio_analog_sel;
+    wire [NUM_GPIO-1:0] gpio_analog_pol;
+    wire [NUM_GPIO-1:0] gpio_dm0;
+    wire [NUM_GPIO-1:0] gpio_dm1;
+    wire [NUM_GPIO-1:0] gpio_dm2;
+    wire [NUM_GPIO-1:0] analog_io;
+    wire [NUM_GPIO-1:0] analog_noesd_io;
     
     wire fpga_cs_n_PAD;
     wire fpga_sclk_PAD;
@@ -87,7 +87,7 @@ module chip_top_tb;
     wire fpga_config_busy_PAD;
     wire fpga_config_configured_PAD;
 
-    wire [18*2-1:0] fabric_io_PAD;
+    wire [NUM_FPGA_PADS-1:0] fabric_io_PAD;
 
     // -------------------------
 
@@ -103,12 +103,16 @@ module chip_top_tb;
     
     genvar i;
     generate
-      for (i = 0; i < 36; i = i + 1) begin : gen_io
+      for (i = 0; i < NUM_FPGA_PADS; i = i + 1) begin : gen_io
         assign fabric_io_PAD[i] = ~gpio_oeb[i + 9] ? gpio_out[i + 9] : 1'bz;
       end
     endgenerate
     
-    assign gpio_in[44:9] = fabric_io_PAD;
+    assign gpio_in[9 +: NUM_FPGA_PADS] = fabric_io_PAD;
+
+    // Hold scan and test controls low and select low GPIO level-shifter inputs.
+    assign gpio_in[44:37] = '0;
+    assign gpio_in[62:57] = '0;
     
     // ---------------------------
     
@@ -122,11 +126,17 @@ module chip_top_tb;
     
     // ---------------------------
     
-    wire fabric_io_PAD_0, fabric_io_PAD_1, fabric_io_PAD_2, fabric_io_PAD_3, fabric_io_PAD_4, fabric_io_PAD_5, fabric_io_PAD_6, fabric_io_PAD_7, fabric_io_PAD_8, fabric_io_PAD_9, fabric_io_PAD_10, fabric_io_PAD_11, fabric_io_PAD_12, fabric_io_PAD_13, fabric_io_PAD_14, fabric_io_PAD_15, fabric_io_PAD_16, fabric_io_PAD_17, fabric_io_PAD_18, fabric_io_PAD_19, fabric_io_PAD_20, fabric_io_PAD_21, fabric_io_PAD_22, fabric_io_PAD_23, fabric_io_PAD_24, fabric_io_PAD_25, fabric_io_PAD_26, fabric_io_PAD_27, fabric_io_PAD_28, fabric_io_PAD_29, fabric_io_PAD_30, fabric_io_PAD_31, fabric_io_PAD_32, fabric_io_PAD_33, fabric_io_PAD_34, fabric_io_PAD_35;
+    wire fabric_io_PAD_0, fabric_io_PAD_1, fabric_io_PAD_2, fabric_io_PAD_3;
+    wire fabric_io_PAD_4, fabric_io_PAD_5, fabric_io_PAD_6, fabric_io_PAD_7;
+    wire fabric_io_PAD_8, fabric_io_PAD_9, fabric_io_PAD_10, fabric_io_PAD_11;
+    wire fabric_io_PAD_12, fabric_io_PAD_13, fabric_io_PAD_14, fabric_io_PAD_15;
+    wire fabric_io_PAD_16, fabric_io_PAD_17, fabric_io_PAD_18, fabric_io_PAD_19;
+    wire fabric_io_PAD_20, fabric_io_PAD_21, fabric_io_PAD_22, fabric_io_PAD_23;
+    wire fabric_io_PAD_24, fabric_io_PAD_25, fabric_io_PAD_26, fabric_io_PAD_27;
     
     // Split the vector into bits, so that
     // cocotb can access them individually.
-    // Connection needs to be bidirectinal.
+    // A pad can drive or be driven by cocotb.
     tran (fabric_io_PAD_0, fabric_io_PAD[0]);
     tran (fabric_io_PAD_1, fabric_io_PAD[1]);
     tran (fabric_io_PAD_2, fabric_io_PAD[2]);
@@ -155,14 +165,6 @@ module chip_top_tb;
     tran (fabric_io_PAD_25, fabric_io_PAD[25]);
     tran (fabric_io_PAD_26, fabric_io_PAD[26]);
     tran (fabric_io_PAD_27, fabric_io_PAD[27]);
-    tran (fabric_io_PAD_28, fabric_io_PAD[28]);
-    tran (fabric_io_PAD_29, fabric_io_PAD[29]);
-    tran (fabric_io_PAD_30, fabric_io_PAD[30]);
-    tran (fabric_io_PAD_31, fabric_io_PAD[31]);
-    tran (fabric_io_PAD_32, fabric_io_PAD[32]);
-    tran (fabric_io_PAD_33, fabric_io_PAD[33]);
-    tran (fabric_io_PAD_34, fabric_io_PAD[34]);
-    tran (fabric_io_PAD_35, fabric_io_PAD[35]);
 
     double_wide_openframe_project_wrapper double_wide_openframe_project_wrapper (
         `ifdef USE_POWER_PINS

@@ -25,48 +25,17 @@ scl = os.getenv("SCL", "sky130_fd_sc_hd")
 pad = os.getenv("PAD", "sky130_fd_io")
 tile_library = os.getenv("TILE_LIBRARY", "classic")
 fabric = os.getenv("FABRIC", "classic_fabric_reram")
+NUM_EXTERNAL_FABRIC_GPIOS = 28
 
 hdl_toplevel = "chip_top"
 tb_toplevel = "chip_top_tb"
 
+fabric_sites = [f"X0Y{index // 2 + 1}/{'AB'[index % 2]}" for index in range(36)]
 lookup = {
-    "X0Y1/A" : "fabric_io_PAD_0",
-    "X0Y1/B" : "fabric_io_PAD_1",
-    "X0Y2/A" : "fabric_io_PAD_2",
-    "X0Y2/B" : "fabric_io_PAD_3",
-    "X0Y3/A" : "fabric_io_PAD_4",
-    "X0Y3/B" : "fabric_io_PAD_5",
-    "X0Y4/A" : "fabric_io_PAD_6",
-    "X0Y4/B" : "fabric_io_PAD_7",
-    "X0Y5/A" : "fabric_io_PAD_8",
-    "X0Y5/B" : "fabric_io_PAD_9",
-    "X0Y6/A" : "fabric_io_PAD_10",
-    "X0Y6/B" : "fabric_io_PAD_11",
-    "X0Y7/A" : "fabric_io_PAD_12",
-    "X0Y7/B" : "fabric_io_PAD_13",
-    "X0Y8/A" : "fabric_io_PAD_14",
-    "X0Y8/B" : "fabric_io_PAD_15",
-    "X0Y9/A" : "fabric_io_PAD_16",
-    "X0Y9/B" : "fabric_io_PAD_17",
-    "X0Y10/A" : "fabric_io_PAD_18",
-    "X0Y10/B" : "fabric_io_PAD_19",
-    "X0Y11/A" : "fabric_io_PAD_20",
-    "X0Y11/B" : "fabric_io_PAD_21",
-    "X0Y12/A" : "fabric_io_PAD_22",
-    "X0Y12/B" : "fabric_io_PAD_23",
-    "X0Y13/A" : "fabric_io_PAD_24",
-    "X0Y13/B" : "fabric_io_PAD_25",
-    "X0Y14/A" : "fabric_io_PAD_26",
-    "X0Y14/B" : "fabric_io_PAD_27",
-    "X0Y15/A" : "fabric_io_PAD_28",
-    "X0Y15/B" : "fabric_io_PAD_29",
-    "X0Y16/A" : "fabric_io_PAD_30",
-    "X0Y16/B" : "fabric_io_PAD_31",
-    "X0Y17/A" : "fabric_io_PAD_32",
-    "X0Y17/B" : "fabric_io_PAD_33",
-    "X0Y18/A" : "fabric_io_PAD_34",
-    "X0Y18/B" : "fabric_io_PAD_35",
+    site: f"fabric_io_PAD_{index}"
+    for index, site in enumerate(fabric_sites[:NUM_EXTERNAL_FABRIC_GPIOS])
 }
+internal_fabric_sites = set(fabric_sites[NUM_EXTERNAL_FABRIC_GPIOS:])
 
 
 testcase = os.getenv("TESTCASE", "all_ones")
@@ -115,8 +84,9 @@ class PCF:
                     bel = match.group("bel")
 
                     tile_bel = f"X{tile_x}Y{tile_y}/{bel}"
-                    top_pad = lookup[tile_bel]
-                    top_handle = eval(f"dut.{top_pad}", locals=dict(dut=dut))
+                    if tile_bel in internal_fabric_sites:
+                        continue
+                    top_handle = getattr(dut, lookup[tile_bel])
 
                     if index is None:
                         index = 0
@@ -266,7 +236,7 @@ async def test_all_ones(dut):
     await FallingEdge(dut.fpga_config_busy_PAD)
     await ClockCycles(dut.fpga_clk_PAD, 1)
 
-    assert pcf.get("all").to_unsigned() == LogicArray.from_signed(-1, len(pcf.get("all")))
+    assert pcf.get("all").to_unsigned() == (1 << NUM_EXTERNAL_FABRIC_GPIOS) - 1
 
     logger.info("Done!")
 
@@ -303,7 +273,7 @@ async def test_all_zeros(dut):
     await FallingEdge(dut.fpga_config_busy_PAD)
     await ClockCycles(dut.fpga_clk_PAD, 1)
 
-    assert pcf.get("all").to_unsigned() == LogicArray.from_unsigned(0, len(pcf.get("all")))
+    assert pcf.get("all").to_unsigned() == 0
 
     logger.info("Done!")
 

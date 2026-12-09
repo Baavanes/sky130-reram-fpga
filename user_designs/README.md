@@ -15,7 +15,15 @@ nix-shell
 
 ## Implement the Designs
 
-The user designs for both fabric families can be found under `user_designs/designs/`.
+User designs are grouped under `user_designs/designs/`. The OpenFrame
+wrapper exposes 28 general-purpose fabric pads on GPIOs 9 through 36.
+The smoke example uses its own pin constraints for those pads. The
+fabric-only examples can exercise all 36 fabric I/O sites in simulation.
+
+To build the two-macro smoke bitstream from this directory, run
+`make reram_cim_32x32_direct_smoke` in the user-design shell. For its
+board connections and test commands, see the
+[standalone smoke documentation](../tb/standalone/README.md#reram-direct-interface-smoke-test).
 
 To build all user designs, run:
 

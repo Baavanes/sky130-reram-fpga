@@ -35,6 +35,17 @@ $(FABRICS_COPY):
 	cp fabrics/$(subst -copy,,$@)/constraints.pcf user_designs/fabrics/$(subst -copy,,$@)/constraints.pcf
 .PHONY: $(FABRICS_COPY)
 
+test-openframe-controls:
+	@set -eu; \
+	output=$$(mktemp); \
+	trap 'rm -f "$$output"' EXIT; \
+	iverilog -g2012 -i -s openframe_reram_controls_tb -o "$$output" \
+	  tb/standalone/openframe_reram_controls_tb.sv src/*.v src/*.sv \
+	  ip/fabric_config/*.sv ip/fabric_spi/*.sv \
+	  ip/sky130_bmlabs_reram/verilog/behavioral/sky130_bmlabs_reram__cim32x32.sv; \
+	vvp "$$output"
+.PHONY: test-openframe-controls
+
 librelane:
 	librelane librelane/config.yaml --pdk ${PDK} --save-views-to macro/
 .PHONY: librelane

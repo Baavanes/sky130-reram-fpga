@@ -1,7 +1,19 @@
 # Standalone simulations
 
-These tests simulate a user design directly and do not instantiate, configure,
-or verify the complete FPGA fabric.
+These tests exercise the FPGA user design and the OpenFrame control wiring
+with behavioral models.
+
+## OpenFrame control wiring
+
+Run the Icarus Verilog wrapper test from the repository root after
+initializing submodules.
+It drives the FPGA-side endpoints directly, checks all mux combinations
+and verifies the separate scan GPIOs, pad modes, common clock and reset,
+and common analog connections at the two macro instances.
+
+```sh
+nix develop --command make test-openframe-controls
+```
 
 ## ReRAM direct-interface smoke test
 
@@ -48,6 +60,9 @@ supplying both hard macros. Set GPIO 11 to 0 for macro 0 or 1 for macro 1,
 then pulse GPIO 10 high for at least two clock cycles. The controller
 samples selection while idle and holds it through completion. To run again,
 assert the active-high reset on GPIO 12 and let selection settle before starting.
+For the current wrapper, drive both `TM` inputs low on GPIOs 41 and 58.
+Hold GPIOs 59 through 62 low to select the GPIO control inputs and enable
+both macros' level shifters.
 
 | GPIO | Smoke design signal |
 |---|---|
@@ -55,14 +70,16 @@ assert the active-high reset on GPIO 12 and let selection settle before starting
 | 10 | Start |
 | 11 | Macro select |
 | 12 | Active-high reset |
-| 13–16 | Busy, done, pass, fail |
-| 17–24 | Failure code, least significant bit first |
-| 25–27 | Accepted command count |
-| 28–30 | Result count |
-| 31–32 | SET result mode |
-| 33–37 | SET result column |
-| 38–39 | RESET result mode |
-| 40–44 | RESET result column |
+| 13â€“16 | Busy, done, pass, fail |
+| 17â€“19 | Accepted command count |
+| 20â€“22 | Result count |
+| 23â€“24 | SET result mode |
+| 25â€“29 | SET result column |
+| 30â€“31 | RESET result mode |
+| 32â€“36 | RESET result column |
+
+The `fail` GPIO reports failure. The detailed failure code is available
+inside the controller in RTL simulation.
 
 The test runs on each macro. It sends SET to row 2, column 1, checks and
 consumes its automatic readback, then does the same for RESET. It also
@@ -79,7 +96,11 @@ detects its relevant failures through `ERROR_VALID` and the two exposed bits,
 but preserving every three-bit code (notably `3'b100` and `3'b101`) requires a
 separate primitive/tile-interface update.
 
-## December tapeout verification
+The smoke design with the new GPIO allocation passed RTL and
+synthesized-design simulation for both macros. Yosys and nextpnr built the
+bitstream with both ReRAM primitives at their assigned sites.
+
+## December tapeout baseline verification
 
 Yosys 0.70 and nextpnr placed the two ReRAM primitives at their assigned
 sites and generated a 35,304-byte bitstream with SHA-256

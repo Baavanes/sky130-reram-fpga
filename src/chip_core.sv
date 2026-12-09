@@ -34,6 +34,15 @@ module chip_core (
     output wire [36-1:0] fabric_io_out_o,
     output wire [36-1:0] fabric_io_oe_o,
 
+    // ReRAM interface selection and per-macro test and level-shifter controls.
+    input  wire       reram_interface_sel_i,
+    input  wire [1:0] reram_levelsh_enable_i,
+    input  wire [1:0] reram_scan_in_cc_i,
+    input  wire [1:0] reram_scan_in_dl_i,
+    input  wire [1:0] reram_scan_in_dr_i,
+    output wire [1:0] reram_scan_out_cc_o,
+    input  wire [1:0] reram_tm_i,
+
     // Analog
     inout wire analog_Iref,
     inout wire analog_Vcc_read,
@@ -318,7 +327,16 @@ module chip_core (
         .fabric_warmboot_trigger_o (fpga_config_trigger),
         .fabric_warmboot_slot_o    (fpga_config_slot),
         
-        // Analog
+        // ReRAM controls
+        .reram_interface_sel_i  (reram_interface_sel_i),
+        .reram_levelsh_enable_i (reram_levelsh_enable_i),
+        .reram_scan_in_cc_i     (reram_scan_in_cc_i),
+        .reram_scan_in_dl_i     (reram_scan_in_dl_i),
+        .reram_scan_in_dr_i     (reram_scan_in_dr_i),
+        .reram_scan_out_cc_o    (reram_scan_out_cc_o),
+        .reram_tm_i             (reram_tm_i),
+
+        // Shared analog pads
         .analog_Iref          (analog_Iref),
         .analog_Vcc_read      (analog_Vcc_read),
         .analog_Vcomp         (analog_Vcomp),

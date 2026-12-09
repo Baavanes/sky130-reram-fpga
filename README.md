@@ -13,33 +13,95 @@ This design was developed in collaboration with BM Labs, with the tapeout sponso
   </table>
 </div>
 
-The FPGA fabric has the following primitives available:
+## Repository contents
+
+| Path | Contents |
+|---|---|
+| [`src/`](src/) | OpenFrame wrapper, FPGA configuration controller, and RTL wiring for both ReRAM macros |
+| [`fabrics/`](fabrics/) | FABulous fabric definitions and routing constraints |
+| [`ip/`](ip/) | Tile definitions, configuration logic, and pinned FABulous and BM Labs ReRAM submodules |
+| [`user_designs/`](user_designs/) | Synthesizable FPGA examples, including the two-macro SET/RESET smoke test |
+| [`tb/`](tb/) | Fabric, chip, and standalone regressions |
+| [`librelane/`](librelane/) | Physical flow configuration, pad template, and power routing setup |
+| [`layout/`](layout/) | Published December tapeout GDS and its connectivity and DRC reports |
+
+**Layout status.** The current RTL includes independent scan pads and
+level-shifter muxes. The published December GDS and its verification
+reports describe the prior routed revision. The new controls still need
+wrapper place-and-route and physical verification. See
+[December layout verification](layout/december-tapeout.md).
+
+## FPGA resources
+
+The FPGA fabric provides the following primitives.
 
 |    Primitive    | Available |                          Description                         |
 |:---------------:|:---------:|:------------------------------------------------------------:|
 | FABULOUS_LC     | 2160      | Logic cell with LUT4+FF and carry-chain.                     |
-| IOBUF           | 36        | Input/output buffer.                                         |
+| IOBUF           | 36        | Fabric I/O sites, of which 28 connect to general-purpose OpenFrame pads. |
 | RAM_32x4_2R_1W  | 36        | Memory with two read ports and one write port (32x4).        |
 | RERAM_CIM_32x32 | 2         | CIM ReRAM primitives with 32x32 bits.                        |
 | MACC_8x8_20     | 18        | Multiply accumulate (8-bit multiplication, 20-bit addition). |
 | GBUF            | 4         | Global buffer to supply clock, reset and enable to the LCs.  |
 | SYS_RESET       | 1         | Can be used to reset the design after configuration.         |
 
-The RERAM_CIM_32x32 primitives are connected to the `sky130_bmlabs_reram__cim32x32` IPs from BM Labs.
+## FPGA and ReRAM connections
 
-The wrapper connects both macros to analog pads `analog_io[45]` through
-`analog_io[56]`. GPIO 55 supplies `VCC_SNEAK` at the value specified by the
-macro owner. GPIO 56 supplies `Vbias_res`, a nominal 2.5 V bias for the
-level-shifter pull-up during shutdown. The December tapeout GDS and its
-connectivity results are listed in the [layout notes](layout/december-tapeout.md).
+The two BM Labs `sky130_bmlabs_reram__cim32x32` macros have separate FPGA
+command and result buses. Macro 0 connects to `X20Y6/A` and macro 1
+connects to `X20Y14/A`. Both macros share the clock and reset supplied
+by `X20Y6/A`. The top wrapper ties `interface_sel` low on both macros,
+selecting the direct interface.
 
-The [direct-interface smoke design](tb/standalone/README.md) uses GPIO 11 to
-select which macro runs the SET and RESET sequence. The macros have separate
-command and result wiring and share clock and reset through tile `X20Y6/A`.
+| GPIO | Wrapper function |
+|---|---|
+| 0, 1 | FPGA configuration clock and active-low reset |
+| 2–5 | Configuration SPI SCLK, CS_N, MOSI, and MISO |
+| 6–8 | SPI mode select, configuration busy, and configured status |
+| 9–36 | General-purpose fabric I/O |
+| 37–44, 57–58 | Dedicated ReRAM scan and test-mode controls |
+| 45–56 | Analog biases and programming rails shared by both ReRAM macros |
+| 59–62 | Independent ReRAM level-shifter GPIO data and mux selects |
 
-The `classic_fabric_reram` FPGA fabric uses tiles from the [fabulous-tiles](https://github.com/mole99/fabulous-tiles) tile library and can be found under `fabrics/`
-The fabric is implemented with LibreLane using the FABulous plugin for LibreLane: [librelane_plugin_fabulous](https://github.com/mole99/librelane_plugin_fabulous).
-See below for more information about stitching the fabric
+The [analog pad map](layout/december-tapeout.md#connectivity-review) lists
+all 12 shared signals. It includes `VCC_SNEAK` on GPIO 55 and
+`Vbias_res` on GPIO 56, the nominal 2.5 V shutdown pull-up bias.
+
+### Per-macro scan and level-shifter controls
+
+| Signal | Macro 0 | Macro 1 |
+|---|---|---|
+| `ScanInCC` input | GPIO 37 | GPIO 42 |
+| `ScanInDL` input | GPIO 38 | GPIO 43 |
+| `ScanInDR` input | GPIO 39 | GPIO 44 |
+| `ScanOutCC` output | GPIO 40 | GPIO 57 |
+| `TM` input | GPIO 41 | GPIO 58 |
+| GPIO level-shifter control input | GPIO 59 | GPIO 61 |
+| Level-shifter source select input | GPIO 60 | GPIO 62 |
+| FPGA level-shifter control source | `X0Y18/A` | `X0Y18/B` |
+
+Each source-select GPIO picks its own mux input. A low select uses the
+GPIO control input, and a high select uses the corresponding FPGA output.
+Drive the selected control low to enable the level shifters or high to
+disable them. The FPGA input to each mux defaults low until the fabric is
+configured and the corresponding output is enabled. To drive them from
+FPGA user RTL, constrain two output ports to the internal sites in the table.
+
+```text
+set_io levelsh_macro0 X0Y18/A
+set_io levelsh_macro1 X0Y18/B
+```
+
+### Running the ReRAM smoke design
+
+The smoke design selects macro 0 or 1 with GPIO 11 and starts with a pulse
+on GPIO 10. It issues SET and RESET to row 2, column 1 and consumes the
+automatic readback after each command. See the
+[smoke design pinout and run instructions](tb/standalone/README.md#reram-direct-interface-smoke-test).
+
+The `classic_fabric_reram` fabric uses
+[FABulous tiles](https://github.com/mole99/fabulous-tiles) and is built
+with the [LibreLane FABulous plugin](https://github.com/mole99/librelane_plugin_fabulous).
 
 ## Requirements
 
@@ -72,10 +134,10 @@ In order to implement the FPGA fabric, run:
 make classic_fabric_reram
 ```
 
-After a fabrics has been implemented you can view it either in OpenROAD or KLayout by appending `-openroad` or `-klayout` to the fabric name.
+After implementing the fabric, append `-openroad` or `-klayout` to the fabric target to open it in the corresponding viewer.
 For example, to view `classic_fabric_reram` in OpenROAD, run: `make classic_fabric_reram-openroad`.
 
-Afterwards, you can copy the fabric files to the `user_design` directory.
+Copy the implemented fabric files into `user_designs/` before building a bitstream.
 
 ```
 make classic_fabric_reram-copy
@@ -83,7 +145,9 @@ make classic_fabric_reram-copy
 
 ## Implement the User Designs
 
-Please see the README in `user_designs/` on how to implement the user designs for the fabric.
+See [User Designs](user_designs/README.md) for bitstream build commands.
+Run the wrapper control regression from the repository root with
+`nix develop --command make test-openframe-controls`.
 
 ## Simulate the Fabric
 
@@ -100,10 +164,10 @@ In this case, "emulation" means that we simulate the fabric, however, without up
 The configuration bits of the fabric are already initialized with the user design bitstream.
 This has the benefit that simulation is much faster: no need to upload the bitstream and the Verilog simulator can prune dead branches. However, the disadvantage is that only a single user design can be run per simulation.
 
-To emulate a user design, simply set EMULATE to its name:
+Set `EMULATION` to the user design name to emulate it.
 
-```
-export EMULATE=counter
+```sh
+export EMULATION=counter
 ```
 
 Then, run the simulation using cocotb:
