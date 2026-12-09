@@ -31,6 +31,15 @@ ReRAM instance. Both receive their clocks and resets from the FPGA tile
 `X20Y6` through the wrapper buffers. The supply connections match
 `PDN_MACRO_CONNECTIONS` in [the LibreLane config](../librelane/config.yaml).
 
+## OpenLane DRC
+
+OpenLane 2.3.10 with SKY130A PDK revision
+`2fdf40d5736413bb321c31418462aefc17b919b8` reported zero markers on
+the exact GDS checksum above. The run enabled FEOL, BEOL, off-grid, and seal
+checks with `sky130A_mr.drc`. The
+[KLayout report](verification/december-tapeout.drc.lyrdb) contains the result.
+
 The [earlier VCC_SNEAK bundle](vcc-sneak/README.md) contains the routed DEF
-and verification reports for the previous layout. A matching routed DEF,
-device-level LVS, and foundry DRC results for the uploaded GDS are pending.
+and reports for the previous layout. The uploaded GDS uses black-box ReRAM
+layouts. Its matching routed DEF, device-level LVS, and foundry signoff
+remain pending.
