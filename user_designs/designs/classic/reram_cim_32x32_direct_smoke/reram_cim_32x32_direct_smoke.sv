@@ -10,6 +10,7 @@ module reram_cim_32x32_direct_smoke (
     input  wire       clk1,
     input  wire       rst,
     input  wire       start,
+    input  wire       macro_sel,
 
     output wire       busy,
     output wire       done,
@@ -81,8 +82,48 @@ module reram_cim_32x32_direct_smoke (
         .result_count_o                (result_count)
     );
 
-    // The FPGA primitive exposes the direct CIM boundary as scalar pins.
-    // Configuration values match the defaults in the smoke-test controller.
+    wire [1:0] macro_cmd_valid;
+    wire [1:0] macro_cmd_ready;
+    wire [1:0] macro_result_ready;
+    wire [1:0] macro_result_valid;
+    wire [1:0] macro_result_last;
+    wire [20:0] macro_result_data [0:1];
+    wire [1:0] macro_error [0:1];
+    wire [1:0] macro_error_valid;
+
+    logic select_meta;
+    logic select_sync;
+    logic selected_macro;
+
+    // Sample the board input while idle and keep the target through both
+    // readbacks. The smoke controller holds completion until reset.
+    always_ff @(posedge clk1) begin
+        if (rst) begin
+            select_meta <= 1'b0;
+            select_sync <= 1'b0;
+            selected_macro <= 1'b0;
+        end else begin
+            select_meta <= macro_sel;
+            select_sync <= select_meta;
+            if (!busy && !done)
+                selected_macro <= select_sync;
+        end
+    end
+
+    assign macro_cmd_valid = {2{cim_cmd_valid}} &
+                             {selected_macro, !selected_macro};
+    assign macro_result_ready = {2{cim_result_ready}} &
+                                {selected_macro, !selected_macro};
+    assign cim_cmd_ready = macro_cmd_ready[selected_macro];
+    assign cim_result_valid = macro_result_valid[selected_macro];
+    assign cim_result_last = macro_result_last[selected_macro];
+    assign cim_result_data = macro_result_data[selected_macro];
+    assign cim_error = {1'b0, macro_error[selected_macro]};
+    assign cim_error_valid = macro_error_valid[selected_macro];
+
+    // X20Y6 supplies the clock and reset for both hard macros. Use a
+    // placement constraint on each primitive so selection is deterministic.
+    (* keep, BEL = "X20Y6/A" *)
     RERAM_CIM_32x32 #(
         .TARGET_SET1      (16'h6472),
         .TARGET_SET2      (16'h0003),
@@ -92,11 +133,11 @@ module reram_cim_32x32_direct_smoke (
         .COUNTER_VALUE    (10'd5),
         .TDC_TIME_OUT     (7'd62),
         .TDC_DEAD_TIME    (2'd2)
-    ) i_RERAM_CIM_32x32 (
+    ) i_reram_0 (
         .CLK                       (clk1),
         .RST                       (rst),
-        .CMD_VALID                 (cim_cmd_valid),
-        .CMD_READY                 (cim_cmd_ready),
+        .CMD_VALID                 (macro_cmd_valid[0]),
+        .CMD_READY                 (macro_cmd_ready[0]),
         .MODE0                     (cim_mode[0]),
         .MODE1                     (cim_mode[1]),
         .ROW_INDEX0                (cim_row_index[0]),
@@ -122,40 +163,107 @@ module reram_cim_32x32_direct_smoke (
         .BUSY                      (),
         .COMMAND_ACCEPTED          (),
         .COMPUTE_PENDING           (),
-        .ERROR0                    (cim_error[0]),
-        .ERROR1                    (cim_error[1]),
-        .ERROR_VALID               (cim_error_valid),
+        .ERROR0                    (macro_error[0][0]),
+        .ERROR1                    (macro_error[0][1]),
+        .ERROR_VALID               (macro_error_valid[0]),
         .OPERATION_DONE            (),
         .PROGRAM_READBACK_ACTIVE   (),
-        .RESULT_VALID              (cim_result_valid),
-        .RESULT_READY              (cim_result_ready),
-        .RESULT_DATA0              (cim_result_data[0]),
-        .RESULT_DATA1              (cim_result_data[1]),
-        .RESULT_DATA2              (cim_result_data[2]),
-        .RESULT_DATA3              (cim_result_data[3]),
-        .RESULT_DATA4              (cim_result_data[4]),
-        .RESULT_DATA5              (cim_result_data[5]),
-        .RESULT_DATA6              (cim_result_data[6]),
-        .RESULT_DATA7              (cim_result_data[7]),
-        .RESULT_DATA8              (cim_result_data[8]),
-        .RESULT_DATA9              (cim_result_data[9]),
-        .RESULT_DATA10             (cim_result_data[10]),
-        .RESULT_DATA11             (cim_result_data[11]),
-        .RESULT_DATA12             (cim_result_data[12]),
-        .RESULT_DATA13             (cim_result_data[13]),
-        .RESULT_DATA14             (cim_result_data[14]),
-        .RESULT_DATA15             (cim_result_data[15]),
-        .RESULT_DATA16             (cim_result_data[16]),
-        .RESULT_DATA17             (cim_result_data[17]),
-        .RESULT_DATA18             (cim_result_data[18]),
-        .RESULT_DATA19             (cim_result_data[19]),
-        .RESULT_DATA20             (cim_result_data[20]),
-        .RESULT_LAST               (cim_result_last)
+        .RESULT_VALID              (macro_result_valid[0]),
+        .RESULT_READY              (macro_result_ready[0]),
+        .RESULT_DATA0              (macro_result_data[0][0]),
+        .RESULT_DATA1              (macro_result_data[0][1]),
+        .RESULT_DATA2              (macro_result_data[0][2]),
+        .RESULT_DATA3              (macro_result_data[0][3]),
+        .RESULT_DATA4              (macro_result_data[0][4]),
+        .RESULT_DATA5              (macro_result_data[0][5]),
+        .RESULT_DATA6              (macro_result_data[0][6]),
+        .RESULT_DATA7              (macro_result_data[0][7]),
+        .RESULT_DATA8              (macro_result_data[0][8]),
+        .RESULT_DATA9              (macro_result_data[0][9]),
+        .RESULT_DATA10             (macro_result_data[0][10]),
+        .RESULT_DATA11             (macro_result_data[0][11]),
+        .RESULT_DATA12             (macro_result_data[0][12]),
+        .RESULT_DATA13             (macro_result_data[0][13]),
+        .RESULT_DATA14             (macro_result_data[0][14]),
+        .RESULT_DATA15             (macro_result_data[0][15]),
+        .RESULT_DATA16             (macro_result_data[0][16]),
+        .RESULT_DATA17             (macro_result_data[0][17]),
+        .RESULT_DATA18             (macro_result_data[0][18]),
+        .RESULT_DATA19             (macro_result_data[0][19]),
+        .RESULT_DATA20             (macro_result_data[0][20]),
+        .RESULT_LAST               (macro_result_last[0])
     );
 
-    // The current FPGA primitive carries two error bits.  The behavioral
-    // model has a third error bit, so direct-FPGA integration holds it low.
-    assign cim_error[2] = 1'b0;
+    (* keep, BEL = "X20Y14/A" *)
+    RERAM_CIM_32x32 #(
+        .TARGET_SET1      (16'h6472),
+        .TARGET_SET2      (16'h0003),
+        .TARGET_RESET1    (16'h000B),
+        .TARGET_RESET2    (16'h462B),
+        .NO_OF_CLK_CYCLES (10'd5),
+        .COUNTER_VALUE    (10'd5),
+        .TDC_TIME_OUT     (7'd62),
+        .TDC_DEAD_TIME    (2'd2)
+    ) i_reram_1 (
+        .CLK                       (clk1),
+        .RST                       (rst),
+        .CMD_VALID                 (macro_cmd_valid[1]),
+        .CMD_READY                 (macro_cmd_ready[1]),
+        .MODE0                     (cim_mode[0]),
+        .MODE1                     (cim_mode[1]),
+        .ROW_INDEX0                (cim_row_index[0]),
+        .ROW_INDEX1                (cim_row_index[1]),
+        .ROW_INDEX2                (cim_row_index[2]),
+        .ROW_INDEX3                (cim_row_index[3]),
+        .ROW_INDEX4                (cim_row_index[4]),
+        .COL_INDEX0                (cim_col_index[0]),
+        .COL_INDEX1                (cim_col_index[1]),
+        .COL_INDEX2                (cim_col_index[2]),
+        .COL_INDEX3                (cim_col_index[3]),
+        .COL_INDEX4                (cim_col_index[4]),
+        .PWM_DATA0                 (cim_pwm_data[0]),
+        .PWM_DATA1                 (cim_pwm_data[1]),
+        .PWM_DATA2                 (cim_pwm_data[2]),
+        .PWM_DATA3                 (cim_pwm_data[3]),
+        .PWM_DATA4                 (cim_pwm_data[4]),
+        .PWM_DATA5                 (cim_pwm_data[5]),
+        .PWM_DATA6                 (cim_pwm_data[6]),
+        .PWM_DATA7                 (cim_pwm_data[7]),
+        .COMPUTE_LAST              (cim_compute_last),
+        .COMPUTE_ALL_COLUMNS       (cim_compute_all_columns),
+        .BUSY                      (),
+        .COMMAND_ACCEPTED          (),
+        .COMPUTE_PENDING           (),
+        .ERROR0                    (macro_error[1][0]),
+        .ERROR1                    (macro_error[1][1]),
+        .ERROR_VALID               (macro_error_valid[1]),
+        .OPERATION_DONE            (),
+        .PROGRAM_READBACK_ACTIVE   (),
+        .RESULT_VALID              (macro_result_valid[1]),
+        .RESULT_READY              (macro_result_ready[1]),
+        .RESULT_DATA0              (macro_result_data[1][0]),
+        .RESULT_DATA1              (macro_result_data[1][1]),
+        .RESULT_DATA2              (macro_result_data[1][2]),
+        .RESULT_DATA3              (macro_result_data[1][3]),
+        .RESULT_DATA4              (macro_result_data[1][4]),
+        .RESULT_DATA5              (macro_result_data[1][5]),
+        .RESULT_DATA6              (macro_result_data[1][6]),
+        .RESULT_DATA7              (macro_result_data[1][7]),
+        .RESULT_DATA8              (macro_result_data[1][8]),
+        .RESULT_DATA9              (macro_result_data[1][9]),
+        .RESULT_DATA10             (macro_result_data[1][10]),
+        .RESULT_DATA11             (macro_result_data[1][11]),
+        .RESULT_DATA12             (macro_result_data[1][12]),
+        .RESULT_DATA13             (macro_result_data[1][13]),
+        .RESULT_DATA14             (macro_result_data[1][14]),
+        .RESULT_DATA15             (macro_result_data[1][15]),
+        .RESULT_DATA16             (macro_result_data[1][16]),
+        .RESULT_DATA17             (macro_result_data[1][17]),
+        .RESULT_DATA18             (macro_result_data[1][18]),
+        .RESULT_DATA19             (macro_result_data[1][19]),
+        .RESULT_DATA20             (macro_result_data[1][20]),
+        .RESULT_LAST               (macro_result_last[1])
+    );
 
     assign set_result_mode      = set_auto_result[20:19];
     assign set_result_column    = set_auto_result[18:14];

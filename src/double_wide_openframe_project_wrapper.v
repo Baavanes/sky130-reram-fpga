@@ -233,7 +233,8 @@ module double_wide_openframe_project_wrapper #(
       .analog_Vcc_wl_reset  (analog_io[52]),
       .analog_Vcc_set       (analog_io[53]),
       .analog_dc_bias       (analog_io[54]),
-      .analog_VCC_SNEAK     (analog_io[55])
+      .analog_VCC_SNEAK     (analog_io[55]),
+      .analog_Vbias_res     (analog_io[56])
   );
     
 

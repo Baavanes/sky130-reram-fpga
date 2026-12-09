@@ -103,12 +103,16 @@ if __name__ == "__main__":
 
 @cocotb.test()
 async def test_set_reset_automatic_readback(dut):
-    """Run SET/readback then RESET/readback and check controller status."""
-
+    """Run the smoke sequence once on each macro."""
     cocotb.start_soon(Clock(dut.clk1, 10, unit="ns").start())
+    for target in (0, 1):
+        await run_smoke_sequence(dut, target)
 
+
+async def run_smoke_sequence(dut, target):
     dut.rst.value = 1
     dut.start.value = 0
+    dut.macro_sel.value = target
     await ClockCycles(dut.clk1, 10)
 
     dut.rst.value = 0
@@ -121,9 +125,15 @@ async def test_set_reset_automatic_readback(dut):
     dut.start.value = 0
 
     busy_seen = False
+    valid = getattr(dut, "macro_cmd_valid", None)
     for _ in range(5000):
         await RisingEdge(dut.clk1)
-        busy_seen |= int(dut.busy.value) == 1
+        if valid is not None:
+            assert int(valid.value) in (0, 1 << target), "Command reached the wrong macro"
+        if not busy_seen and int(dut.busy.value) == 1:
+            busy_seen = True
+            # A board selection change cannot redirect an active sequence.
+            dut.macro_sel.value = 1 - target
         if int(dut.done.value) == 1:
             break
     else:
@@ -150,7 +160,7 @@ async def test_set_reset_automatic_readback(dut):
         status["reset_raw"] = int(controller.reset_auto_result_o.value)
         status["set_count"] = status["set_raw"] & 0x3FFF
         status["reset_count"] = status["reset_raw"] & 0x3FFF
-    dut._log.info("Completed direct ReRAM smoke sequence: %s", status)
+    dut._log.info("Completed direct ReRAM smoke sequence on macro %d: %s", target, status)
 
     assert busy_seen, "busy never asserted"
     assert status["pass"] == 1

@@ -42,9 +42,32 @@ For a quicker pre-synthesis check of the same controller and behavioral model:
 DESIGN_VIEW=rtl python3 reram_cim_32x32_direct_smoke.py
 ```
 
-The test sends one SET command to row 2, column 1, consumes and validates its
-automatic readback, then does the same for RESET. It checks command/result
-counts, response mode and column, pass/fail status, sticky completion, and reset.
+The smoke bitstream places macro 0 at `X20Y6/A` and macro 1 at `X20Y14/A`.
+The same fabric clock and reset drive both primitives, with `X20Y6/A`
+supplying both hard macros. Set GPIO 11 to 0 for macro 0 or 1 for macro 1,
+then pulse GPIO 10 high for at least two clock cycles. The controller
+samples selection while idle and holds it through completion. To run again,
+assert the active-high reset on GPIO 12 and let selection settle before starting.
+
+| GPIO | Smoke design signal |
+|---|---|
+| 9 | Clock |
+| 10 | Start |
+| 11 | Macro select |
+| 12 | Active-high reset |
+| 13–16 | Busy, done, pass, fail |
+| 17–24 | Failure code, least significant bit first |
+| 25–27 | Accepted command count |
+| 28–30 | Result count |
+| 31–32 | SET result mode |
+| 33–37 | SET result column |
+| 38–39 | RESET result mode |
+| 40–44 | RESET result column |
+
+The test runs on each macro. It sends SET to row 2, column 1, checks and
+consumes its automatic readback, then does the same for RESET. It also
+changes the board selection during the sequence and checks that the
+target stays selected through completion.
 
 The supplied controller originally used asynchronous reset. The integrated
 copy uses synchronous reset because the FABulous logic-cell library cannot map

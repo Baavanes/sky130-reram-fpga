@@ -37,7 +37,8 @@ module fabric_wrapper #(
     inout wire analog_Vcc_wl_reset,
     inout wire analog_Vcc_set,
     inout wire analog_dc_bias,
-    inout wire analog_VCC_SNEAK
+    inout wire analog_VCC_SNEAK,
+    inout wire analog_Vbias_res
 );
 
     // Clock and reset
@@ -664,6 +665,7 @@ module fabric_wrapper #(
         .Vcc_wl_reset (analog_Vcc_wl_reset),  // 2.6 V wordline reset rail
         .Vcc_set (analog_Vcc_set),            // 3.3 V array set rail
         .VCC_SNEAK (analog_VCC_SNEAK),        // externally driven sneak-path bias
+        .Vbias_res (analog_Vbias_res),        // 2.5 V nominal shutdown pull-up bias
         .dc_bias (analog_dc_bias)             // externally driven; value is design-specific
         
     );
@@ -745,6 +747,7 @@ module fabric_wrapper #(
         .Vcc_wl_reset (analog_Vcc_wl_reset),  // 2.6 V wordline reset rail
         .Vcc_set (analog_Vcc_set),            // 3.3 V array set rail
         .VCC_SNEAK (analog_VCC_SNEAK),        // externally driven sneak-path bias
+        .Vbias_res (analog_Vbias_res),        // 2.5 V nominal shutdown pull-up bias
         .dc_bias (analog_dc_bias)             // externally driven; value is design-specific
     );
 

@@ -56,7 +56,7 @@ synth:
 	yosys \
 	-p \
 	"synth_fabulous \
-	-top $(TOP) \
+	-top $(TOP) $(SYNTH_FABULOUS_FLAGS) \
 	-lut 4 \
 	-carry ha \
 	$(FFS) \
@@ -67,7 +67,7 @@ synth:
 	$(EXTRA_MAPS_PATH) \
 	$(EXTRA_MLIBMAPS_PATH) \
 	$(CLKBUF_MAP_PATH) ; \
-	show -format dot -prefix $(TOP); \
+	$(SYNTH_CHECK) show -format dot -prefix $(TOP); \
 	write_json -noscopeinfo $(TOP).json; \
 	write_verilog -noattr $(TOP)_synth.v; \
 	" \

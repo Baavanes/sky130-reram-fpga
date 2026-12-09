@@ -45,7 +45,8 @@ module chip_core (
     inout wire analog_Vcc_wl_reset,
     inout wire analog_Vcc_set,
     inout wire analog_dc_bias,
-    inout wire analog_VCC_SNEAK
+    inout wire analog_VCC_SNEAK,
+    inout wire analog_Vbias_res
 );
     
     // Fabric parameters
@@ -328,7 +329,8 @@ module chip_core (
         .analog_Vcc_wl_reset  (analog_Vcc_wl_reset),
         .analog_Vcc_set       (analog_Vcc_set),
         .analog_dc_bias       (analog_dc_bias),
-        .analog_VCC_SNEAK     (analog_VCC_SNEAK)
+        .analog_VCC_SNEAK     (analog_VCC_SNEAK),
+        .analog_Vbias_res     (analog_Vbias_res)
     );
 
 endmodule

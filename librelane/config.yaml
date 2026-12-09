@@ -54,7 +54,11 @@ NON_DEFAULT_RULES:
   NDR_vcc_sneak:
     width: ["met3", "0.48", "met4", "2.00", "met5", "2.00"]
     spacing: ["*1"]
+  NDR_vbias_res:
+    width: ["met3", "2.00", "met4", "2.00", "met5", "2.00"]
+    spacing: ["*1"]
 DRT_ASSIGN_NDR:
+  '^analog_io\[56\]$': NDR_vbias_res
   '^analog_io\[55\]$': NDR_vcc_sneak
   '^analog_io\[(4[5-9]|5[0-4])\]$': NDR_analog
 

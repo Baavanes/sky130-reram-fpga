@@ -27,11 +27,15 @@ The FPGA fabric has the following primitives available:
 
 The RERAM_CIM_32x32 primitives are connected to the `sky130_bmlabs_reram__cim32x32` IPs from BM Labs.
 
-The wrapper connects the analog bias and programming rails for both macros to
-`analog_io[45]` through `analog_io[55]`. Pad `analog_io[55]` is the independent
-`VCC_SNEAK` bias. Use the operating value specified by the macro owner.
-The [verified wrapper layout bundle](layout/vcc-sneak/README.md) contains the
-combined GDS and routed DEF.
+The wrapper connects both macros to analog pads `analog_io[45]` through
+`analog_io[56]`. GPIO 55 supplies `VCC_SNEAK` at the value specified by the
+macro owner. GPIO 56 supplies `Vbias_res`, a nominal 2.5 V bias for the
+level-shifter pull-up during shutdown. The December tapeout GDS and its
+connectivity results are listed in the [layout notes](layout/december-tapeout.md).
+
+The [direct-interface smoke design](tb/standalone/README.md) uses GPIO 11 to
+select which macro runs the SET and RESET sequence. The macros have separate
+command and result wiring and share clock and reset through tile `X20Y6/A`.
 
 The `classic_fabric_reram` FPGA fabric uses tiles from the [fabulous-tiles](https://github.com/mole99/fabulous-tiles) tile library and can be found under `fabrics/`
 The fabric is implemented with LibreLane using the FABulous plugin for LibreLane: [librelane_plugin_fabulous](https://github.com/mole99/librelane_plugin_fabulous).
