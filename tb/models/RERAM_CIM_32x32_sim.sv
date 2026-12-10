@@ -93,7 +93,7 @@ module RERAM_CIM_32x32 #(
 
     sky130_bmlabs_reram__cim32x32 i_behavioral_model (
         .interface_sel                 (1'b0),
-        .i_Levelsh_enable              (1'b0),
+        .i_Levelsh_enable              (1'b1),
         .user_clk                      (CLK),
         .user_rst                      (RST),
         .wb_clk_i                      (CLK),

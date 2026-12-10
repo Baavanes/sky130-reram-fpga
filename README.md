@@ -82,10 +82,11 @@ all 12 shared signals. It includes `VCC_SNEAK` on GPIO 55 and
 
 Each source-select GPIO picks its own mux input. A low select uses the
 GPIO control input, and a high select uses the corresponding FPGA output.
-Drive the selected control low to enable the level shifters or high to
-disable them. The FPGA input to each mux defaults low until the fabric is
-configured and the corresponding output is enabled. To drive them from
-FPGA user RTL, constrain two output ports to the internal sites in the table.
+Drive the selected control high to enable the level shifters or low to
+disable them. When the FPGA source is selected, the mux sends `0` while
+the fabric is unconfigured or the corresponding FPGA output is disabled.
+To control the level shifters from FPGA user RTL, constrain two outputs
+to the internal sites in the table.
 
 ```text
 set_io levelsh_macro0 X0Y18/A

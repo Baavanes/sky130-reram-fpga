@@ -110,9 +110,15 @@ module chip_top_tb;
     
     assign gpio_in[9 +: NUM_FPGA_PADS] = fabric_io_PAD;
 
-    // Hold scan and test controls low and select low GPIO level-shifter inputs.
+    // Hold scan and test inputs low.
     assign gpio_in[44:37] = '0;
-    assign gpio_in[62:57] = '0;
+    assign gpio_in[58:57] = '0;
+
+    // Select GPIO control and enable both macros' level shifters.
+    assign gpio_in[59] = 1'b1;
+    assign gpio_in[60] = 1'b0;
+    assign gpio_in[61] = 1'b1;
+    assign gpio_in[62] = 1'b0;
     
     // ---------------------------
     

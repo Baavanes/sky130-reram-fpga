@@ -61,8 +61,8 @@ then pulse GPIO 10 high for at least two clock cycles. The controller
 samples selection while idle and holds it through completion. To run again,
 assert the active-high reset on GPIO 12 and let selection settle before starting.
 For the current wrapper, drive both `TM` inputs low on GPIOs 41 and 58.
-Hold GPIOs 59 through 62 low to select the GPIO control inputs and enable
-both macros' level shifters.
+Drive GPIOs 60 and 62 low to select GPIO control. Drive GPIOs 59 and 61
+high to enable both macros' level shifters.
 
 | GPIO | Smoke design signal |
 |---|---|

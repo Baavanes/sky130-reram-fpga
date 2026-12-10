@@ -93,7 +93,7 @@ module double_wide_openframe_project_wrapper #(
     wire [1:0] reram_levelsh_fpga;
     wire [1:0] reram_levelsh_enable;
 
-    // GPIO selects each active-low enable independently. A fabric output
+    // GPIO selects the active-high enable source for each macro independently. A fabric output
     // can drive its mux once the bitstream has enabled that output.
     assign reram_levelsh_fpga[0] = fpga_config_configured_o &&
                                    fabric_io_oe_o[RERAM0_FPGA_LEVELSH_IO] &&

@@ -93,7 +93,7 @@ module openframe_reram_controls_tb;
         fabric_out[35:34] = 2'b11;
         #1;
         if (levelsh_enable !== 2'b00)
-            $fatal(1, "Unconfigured FPGA outputs must leave the level shifters enabled");
+            $fatal(1, "Unconfigured FPGA outputs must keep the level shifters disabled");
         configured = 1;
         fabric_oe[35:34] = 2'b10;
         #1;
