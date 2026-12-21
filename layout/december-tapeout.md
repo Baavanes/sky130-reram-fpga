@@ -7,6 +7,7 @@ The GDS, LEF, DEF, and OpenDB views share 52 met3 access points on 14 supply and
 | View | File |
 |---|---|
 | GDS | [Wrapper GDS](double_wide_openframe_project_wrapper.gds) |
+| ChipFoundry full-chip layout with ReRAM black boxes | [caravel_2612081a.oasis (ZIP)](caravel_2612081a.oasis.zip) |
 | GPIO | [Directions and output enables (PDF)](../documents/DW_OpenFrame_ReRAM_GPIO_Directions.pdf) |
 | LEF | [Wrapper LEF](double_wide_openframe_project_wrapper.lef) |
 | DEF | [Routed DEF](double_wide_openframe_project_wrapper.def) |
