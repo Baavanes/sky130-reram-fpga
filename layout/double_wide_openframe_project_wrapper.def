@@ -601063,6 +601063,12 @@ PINS 1248 ;
         + PLACED ( 550960 250 ) N ;
     - vccd + NET vccd + SPECIAL + DIRECTION INOUT + USE POWER
       + PORT
+        + LAYER met3 ( -1150 -11975 ) ( 1150 11975 )
+        + FIXED ( -850 192045 ) N
+      + PORT
+        + LAYER met3 ( -1150 -12000 ) ( 1150 12000 )
+        + FIXED ( -850 141810 ) N
+      + PORT
         + LAYER met5 ( -3387800 -800 ) ( 3387800 800 )
         + LAYER met5 ( -3387800 -180800 ) ( 3387800 -179200 )
         + LAYER met5 ( -3387800 -360800 ) ( 3387800 -359200 )
@@ -601159,6 +601165,15 @@ PINS 1248 ;
         + FIXED ( 3377320 4570650 ) N ;
     - vccd1 + NET vccd1 + SPECIAL + DIRECTION INOUT + USE POWER
       + PORT
+        + LAYER met3 ( -1150 -12000 ) ( 1150 12000 )
+        + FIXED ( 6755480 4389810 ) N
+      + PORT
+        + LAYER met3 ( -1150 -11975 ) ( 1150 11975 )
+        + FIXED ( 6755480 4339585 ) N
+      + PORT
+        + LAYER met3 ( -1150 -11655 ) ( 1150 11655 )
+        + FIXED ( 6755480 2125705 ) N
+      + PORT
         + LAYER met5 ( -3387800 -800 ) ( 3387800 800 )
         + LAYER met5 ( -3387800 -180800 ) ( 3387800 -179200 )
         + LAYER met5 ( -3387800 -360800 ) ( 3387800 -359200 )
@@ -601253,6 +601268,15 @@ PINS 1248 ;
         + LAYER met4 ( -3344900 -4524250 ) ( -3343300 174790 )
         + FIXED ( 3377320 4557450 ) N ;
     - vccd2 + NET vccd2 + SPECIAL + DIRECTION INOUT + USE POWER
+      + PORT
+        + LAYER met3 ( -1150 -11975 ) ( 1150 11975 )
+        + FIXED ( -850 4412045 ) N
+      + PORT
+        + LAYER met3 ( -1150 -12000 ) ( 1150 12000 )
+        + FIXED ( -850 4361820 ) N
+      + PORT
+        + LAYER met3 ( -1150 -11630 ) ( 1150 11630 )
+        + FIXED ( -850 2030940 ) N
       + PORT
         + LAYER met5 ( -3387800 -800 ) ( 3387800 800 )
         + LAYER met5 ( -3387800 -180800 ) ( 3387800 -179200 )
@@ -601350,6 +601374,18 @@ PINS 1248 ;
         + FIXED ( 3377320 4564050 ) N ;
     - vdda + NET vdda + SPECIAL + DIRECTION INOUT + USE POWER
       + PORT
+        + LAYER met3 ( -11950 -1150 ) ( 11950 1150 )
+        + FIXED ( 6553870 -850 ) N
+      + PORT
+        + LAYER met3 ( -11950 -1150 ) ( 11950 1150 )
+        + FIXED ( 6503980 -850 ) N
+      + PORT
+        + LAYER met3 ( -11950 -1150 ) ( 11950 1150 )
+        + FIXED ( 2965870 -850 ) N
+      + PORT
+        + LAYER met3 ( -11950 -1150 ) ( 11950 1150 )
+        + FIXED ( 2915980 -850 ) N
+      + PORT
         + LAYER met5 ( -3387800 -800 ) ( 3387800 800 )
         + LAYER met5 ( -3387800 -180800 ) ( 3387800 -179200 )
         + LAYER met5 ( -3387800 -360800 ) ( 3387800 -359200 )
@@ -601445,6 +601481,18 @@ PINS 1248 ;
         + LAYER met4 ( -3371300 -4577050 ) ( -3369700 174790 )
         + FIXED ( 3377320 4583850 ) N ;
     - vdda1 + NET vdda1 + SPECIAL + DIRECTION INOUT + USE POWER
+      + PORT
+        + LAYER met3 ( -1150 -11950 ) ( 1150 11950 )
+        + FIXED ( 6755480 3943870 ) N
+      + PORT
+        + LAYER met3 ( -1150 -11950 ) ( 1150 11950 )
+        + FIXED ( 6755480 3893980 ) N
+      + PORT
+        + LAYER met3 ( -1150 -11950 ) ( 1150 11950 )
+        + FIXED ( 6755480 2370870 ) N
+      + PORT
+        + LAYER met3 ( -1150 -11950 ) ( 1150 11950 )
+        + FIXED ( 6755480 2320970 ) N
       + PORT
         + LAYER met5 ( -3387800 -800 ) ( 3387800 800 )
         + LAYER met5 ( -3387800 -180800 ) ( 3387800 -179200 )
@@ -601542,6 +601590,12 @@ PINS 1248 ;
         + FIXED ( 3377320 4590450 ) N ;
     - vdda2 + NET vdda2 + SPECIAL + DIRECTION INOUT + USE POWER
       + PORT
+        + LAYER met3 ( -1150 -11950 ) ( 1150 11950 )
+        + FIXED ( -850 2266650 ) N
+      + PORT
+        + LAYER met3 ( -1150 -11950 ) ( 1150 11950 )
+        + FIXED ( -850 2216760 ) N
+      + PORT
         + LAYER met5 ( -3387800 -800 ) ( 3387800 800 )
         + LAYER met5 ( -3387800 -180800 ) ( 3387800 -179200 )
         + LAYER met5 ( -3387800 -360800 ) ( 3387800 -359200 )
@@ -601637,6 +601691,18 @@ PINS 1248 ;
         + LAYER met4 ( -3384500 -4603450 ) ( -3382900 174790 )
         + FIXED ( 3377320 4597050 ) N ;
     - vddio + NET vddio + SPECIAL + DIRECTION INOUT + USE POWER
+      + PORT
+        + LAYER met3 ( -1150 -11950 ) ( 1150 11950 )
+        + FIXED ( -850 4200660 ) N
+      + PORT
+        + LAYER met3 ( -1150 -11950 ) ( 1150 11950 )
+        + FIXED ( -850 4150760 ) N
+      + PORT
+        + LAYER met3 ( -1150 -11950 ) ( 1150 11950 )
+        + FIXED ( -850 402650 ) N
+      + PORT
+        + LAYER met3 ( -1150 -11950 ) ( 1150 11950 )
+        + FIXED ( -850 352760 ) N
       + PORT
         + LAYER met5 ( -3387800 -800 ) ( 3387800 800 )
         + LAYER met5 ( -3387800 -180800 ) ( 3387800 -179200 )
@@ -601734,6 +601800,18 @@ PINS 1248 ;
         + FIXED ( 3377320 4577250 ) N ;
     - vssa + NET vssa + SPECIAL + DIRECTION INOUT + USE GROUND
       + PORT
+        + LAYER met3 ( -11950 -1150 ) ( 11950 1150 )
+        + FIXED ( 3833870 -850 ) N
+      + PORT
+        + LAYER met3 ( -11950 -1150 ) ( 11950 1150 )
+        + FIXED ( 3783980 -850 ) N
+      + PORT
+        + LAYER met3 ( -11950 -1150 ) ( 11950 1150 )
+        + FIXED ( 245870 -850 ) N
+      + PORT
+        + LAYER met3 ( -11950 -1150 ) ( 11950 1150 )
+        + FIXED ( 195980 -850 ) N
+      + PORT
         + LAYER met5 ( -3387800 -800 ) ( 3387800 800 )
         + LAYER met5 ( -3387800 -180800 ) ( 3387800 -179200 )
         + LAYER met5 ( -3387800 -360800 ) ( 3387800 -359200 )
@@ -601829,6 +601907,24 @@ PINS 1248 ;
         + LAYER met4 ( -3374600 -4583650 ) ( -3373000 174790 )
         + FIXED ( 3377320 4587150 ) N ;
     - vssa1 + NET vssa1 + SPECIAL + DIRECTION INOUT + USE GROUND
+      + PORT
+        + LAYER met3 ( -1150 -11950 ) ( 1150 11950 )
+        + FIXED ( 6755480 1929870 ) N
+      + PORT
+        + LAYER met3 ( -1150 -11950 ) ( 1150 11950 )
+        + FIXED ( 6755480 1879980 ) N
+      + PORT
+        + LAYER met3 ( -11950 -1150 ) ( 11950 1150 )
+        + FIXED ( 6317660 4767480 ) N
+      + PORT
+        + LAYER met3 ( -11950 -1150 ) ( 11950 1150 )
+        + FIXED ( 6267760 4767480 ) N
+      + PORT
+        + LAYER met3 ( -11950 -1150 ) ( 11950 1150 )
+        + FIXED ( 2729660 4767480 ) N
+      + PORT
+        + LAYER met3 ( -11950 -1150 ) ( 11950 1150 )
+        + FIXED ( 2679760 4767480 ) N
       + PORT
         + LAYER met5 ( -3387800 -800 ) ( 3387800 800 )
         + LAYER met5 ( -3387800 -180800 ) ( 3387800 -179200 )
@@ -601926,6 +602022,12 @@ PINS 1248 ;
         + FIXED ( 3377320 4593750 ) N ;
     - vssa2 + NET vssa2 + SPECIAL + DIRECTION INOUT + USE GROUND
       + PORT
+        + LAYER met3 ( -1150 -11950 ) ( 1150 11950 )
+        + FIXED ( -850 3989660 ) N
+      + PORT
+        + LAYER met3 ( -1150 -11950 ) ( 1150 11950 )
+        + FIXED ( -850 3939760 ) N
+      + PORT
         + LAYER met5 ( -3387800 -800 ) ( 3387800 800 )
         + LAYER met5 ( -3387800 -180800 ) ( 3387800 -179200 )
         + LAYER met5 ( -3387800 -360800 ) ( 3387800 -359200 )
@@ -602021,6 +602123,18 @@ PINS 1248 ;
         + LAYER met4 ( -3387800 -4610050 ) ( -3386200 174790 )
         + FIXED ( 3377320 4600350 ) N ;
     - vssd + NET vssd + SPECIAL + DIRECTION INOUT + USE GROUND
+      + PORT
+        + LAYER met3 ( -12000 -1150 ) ( 12000 1150 )
+        + FIXED ( 4645820 -850 ) N
+      + PORT
+        + LAYER met3 ( -11575 -1150 ) ( 11575 1150 )
+        + FIXED ( 4595995 -850 ) N
+      + PORT
+        + LAYER met3 ( -12000 -1150 ) ( 12000 1150 )
+        + FIXED ( 1057820 -850 ) N
+      + PORT
+        + LAYER met3 ( -11575 -1150 ) ( 11575 1150 )
+        + FIXED ( 1007995 -850 ) N
       + PORT
         + LAYER met5 ( -3387800 -800 ) ( 3387800 800 )
         + LAYER met5 ( -3387800 -180800 ) ( 3387800 -179200 )
@@ -602118,6 +602232,15 @@ PINS 1248 ;
         + FIXED ( 3377320 4573950 ) N ;
     - vssd1 + NET vssd1 + SPECIAL + DIRECTION INOUT + USE GROUND
       + PORT
+        + LAYER met3 ( -1150 -11655 ) ( 1150 11655 )
+        + FIXED ( 6755480 4364705 ) N
+      + PORT
+        + LAYER met3 ( -1150 -12000 ) ( 1150 12000 )
+        + FIXED ( 6755480 2150810 ) N
+      + PORT
+        + LAYER met3 ( -1150 -11975 ) ( 1150 11975 )
+        + FIXED ( 6755480 2100585 ) N
+      + PORT
         + LAYER met5 ( -3387800 -800 ) ( 3387800 800 )
         + LAYER met5 ( -3387800 -180800 ) ( 3387800 -179200 )
         + LAYER met5 ( -3387800 -360800 ) ( 3387800 -359200 )
@@ -602214,6 +602337,15 @@ PINS 1248 ;
         + FIXED ( 3377320 4560750 ) N ;
     - vssd2 + NET vssd2 + SPECIAL + DIRECTION INOUT + USE GROUND
       + PORT
+        + LAYER met3 ( -1150 -11655 ) ( 1150 11655 )
+        + FIXED ( -850 4386925 ) N
+      + PORT
+        + LAYER met3 ( -1150 -11975 ) ( 1150 11975 )
+        + FIXED ( -850 2056045 ) N
+      + PORT
+        + LAYER met3 ( -1150 -12000 ) ( 1150 12000 )
+        + FIXED ( -850 2005810 ) N
+      + PORT
         + LAYER met5 ( -3387800 -800 ) ( 3387800 800 )
         + LAYER met5 ( -3387800 -180800 ) ( 3387800 -179200 )
         + LAYER met5 ( -3387800 -360800 ) ( 3387800 -359200 )
@@ -602309,6 +602441,30 @@ PINS 1248 ;
         + LAYER met4 ( -3354800 -4544050 ) ( -3353200 174790 )
         + FIXED ( 3377320 4567350 ) N ;
     - vssio + NET vssio + SPECIAL + DIRECTION INOUT + USE GROUND
+      + PORT
+        + LAYER met3 ( -11950 -1150 ) ( 11950 1150 )
+        + FIXED ( 6284870 -850 ) N
+      + PORT
+        + LAYER met3 ( -11950 -1150 ) ( 11950 1150 )
+        + FIXED ( 6234980 -850 ) N
+      + PORT
+        + LAYER met3 ( -11950 -1150 ) ( 11950 1150 )
+        + FIXED ( 5106660 4767480 ) N
+      + PORT
+        + LAYER met3 ( -11950 -1150 ) ( 11950 1150 )
+        + FIXED ( 5056760 4767480 ) N
+      + PORT
+        + LAYER met3 ( -11950 -1150 ) ( 11950 1150 )
+        + FIXED ( 2696870 -850 ) N
+      + PORT
+        + LAYER met3 ( -11950 -1150 ) ( 11950 1150 )
+        + FIXED ( 2646980 -850 ) N
+      + PORT
+        + LAYER met3 ( -11950 -1150 ) ( 11950 1150 )
+        + FIXED ( 1518660 4767480 ) N
+      + PORT
+        + LAYER met3 ( -11950 -1150 ) ( 11950 1150 )
+        + FIXED ( 1468760 4767480 ) N
       + PORT
         + LAYER met5 ( -3387800 -800 ) ( 3387800 800 )
         + LAYER met5 ( -3387800 -180800 ) ( 3387800 -179200 )

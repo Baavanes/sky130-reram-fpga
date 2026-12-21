@@ -9885,6 +9885,18 @@ MACRO double_wide_openframe_project_wrapper
     DIRECTION INOUT ;
     USE POWER ;
     PORT
+      LAYER met3 ;
+        RECT  6754.33 4377.81 6756.63 4401.81 ;
+    END
+    PORT
+      LAYER met3 ;
+        RECT  6754.33 4327.61 6756.63 4351.56 ;
+    END
+    PORT
+      LAYER met3 ;
+        RECT  6754.33 2114.05 6756.63 2137.36 ;
+    END
+    PORT
       LAYER met5 ;
         RECT  -10.48 4556.65 6765.12 4558.25 ;
         RECT  -10.48 4376.65 6765.12 4378.25 ;
@@ -9986,6 +9998,18 @@ MACRO double_wide_openframe_project_wrapper
   PIN vssd1
     DIRECTION INOUT ;
     USE GROUND ;
+    PORT
+      LAYER met3 ;
+        RECT  6754.33 4353.05 6756.63 4376.36 ;
+    END
+    PORT
+      LAYER met3 ;
+        RECT  6754.33 2138.81 6756.63 2162.81 ;
+    END
+    PORT
+      LAYER met3 ;
+        RECT  6754.33 2088.61 6756.63 2112.56 ;
+    END
     PORT
       LAYER met5 ;
         RECT  -10.48 4559.95 6765.12 4561.55 ;
@@ -10090,6 +10114,18 @@ MACRO double_wide_openframe_project_wrapper
     DIRECTION INOUT ;
     USE POWER ;
     PORT
+      LAYER met3 ;
+        RECT  -2 4400.07 0.3 4424.02 ;
+    END
+    PORT
+      LAYER met3 ;
+        RECT  -2 4349.82 0.3 4373.82 ;
+    END
+    PORT
+      LAYER met3 ;
+        RECT  -2 2019.31 0.3 2042.57 ;
+    END
+    PORT
       LAYER met5 ;
         RECT  -10.48 4563.25 6765.12 4564.85 ;
         RECT  -10.48 4383.25 6765.12 4384.85 ;
@@ -10192,6 +10228,22 @@ MACRO double_wide_openframe_project_wrapper
   PIN vdda
     DIRECTION INOUT ;
     USE POWER ;
+    PORT
+      LAYER met3 ;
+        RECT  6541.92 -2 6565.82 0.3 ;
+    END
+    PORT
+      LAYER met3 ;
+        RECT  6492.03 -2 6515.93 0.3 ;
+    END
+    PORT
+      LAYER met3 ;
+        RECT  2953.92 -2 2977.82 0.3 ;
+    END
+    PORT
+      LAYER met3 ;
+        RECT  2904.03 -2 2927.93 0.3 ;
+    END
     PORT
       LAYER met5 ;
         RECT  -10.48 4583.05 6765.12 4584.65 ;
@@ -10296,6 +10348,22 @@ MACRO double_wide_openframe_project_wrapper
     DIRECTION INOUT ;
     USE POWER ;
     PORT
+      LAYER met3 ;
+        RECT  6754.33 3931.92 6756.63 3955.82 ;
+    END
+    PORT
+      LAYER met3 ;
+        RECT  6754.33 3882.03 6756.63 3905.93 ;
+    END
+    PORT
+      LAYER met3 ;
+        RECT  6754.33 2358.92 6756.63 2382.82 ;
+    END
+    PORT
+      LAYER met3 ;
+        RECT  6754.33 2309.02 6756.63 2332.92 ;
+    END
+    PORT
       LAYER met5 ;
         RECT  -10.48 4589.65 6765.12 4591.25 ;
         RECT  -10.48 4409.65 6765.12 4411.25 ;
@@ -10398,6 +10466,18 @@ MACRO double_wide_openframe_project_wrapper
   PIN vssd2
     DIRECTION INOUT ;
     USE GROUND ;
+    PORT
+      LAYER met3 ;
+        RECT  -2 4375.27 0.3 4398.58 ;
+    END
+    PORT
+      LAYER met3 ;
+        RECT  -2 2044.07 0.3 2068.02 ;
+    END
+    PORT
+      LAYER met3 ;
+        RECT  -2 1993.81 0.3 2017.81 ;
+    END
     PORT
       LAYER met5 ;
         RECT  -10.48 4566.55 6765.12 4568.15 ;
@@ -10502,6 +10582,14 @@ MACRO double_wide_openframe_project_wrapper
     DIRECTION INOUT ;
     USE POWER ;
     PORT
+      LAYER met3 ;
+        RECT  -2 180.07 0.3 204.02 ;
+    END
+    PORT
+      LAYER met3 ;
+        RECT  -2 129.81 0.3 153.81 ;
+    END
+    PORT
       LAYER met5 ;
         RECT  -10.48 4569.85 6765.12 4571.45 ;
         RECT  -10.48 4389.85 6765.12 4391.45 ;
@@ -10604,6 +10692,22 @@ MACRO double_wide_openframe_project_wrapper
   PIN vssd
     DIRECTION INOUT ;
     USE GROUND ;
+    PORT
+      LAYER met3 ;
+        RECT  4633.82 -2 4657.82 0.3 ;
+    END
+    PORT
+      LAYER met3 ;
+        RECT  4584.42 -2 4607.57 0.3 ;
+    END
+    PORT
+      LAYER met3 ;
+        RECT  1045.82 -2 1069.82 0.3 ;
+    END
+    PORT
+      LAYER met3 ;
+        RECT  996.42 -2 1019.57 0.3 ;
+    END
     PORT
       LAYER met5 ;
         RECT  -10.48 4573.15 6765.12 4574.75 ;
@@ -10708,6 +10812,22 @@ MACRO double_wide_openframe_project_wrapper
     DIRECTION INOUT ;
     USE POWER ;
     PORT
+      LAYER met3 ;
+        RECT  -2 4188.71 0.3 4212.61 ;
+    END
+    PORT
+      LAYER met3 ;
+        RECT  -2 4138.81 0.3 4162.71 ;
+    END
+    PORT
+      LAYER met3 ;
+        RECT  -2 390.7 0.3 414.6 ;
+    END
+    PORT
+      LAYER met3 ;
+        RECT  -2 340.81 0.3 364.71 ;
+    END
+    PORT
       LAYER met5 ;
         RECT  -10.48 4576.45 6765.12 4578.05 ;
         RECT  -10.48 4396.45 6765.12 4398.05 ;
@@ -10810,6 +10930,38 @@ MACRO double_wide_openframe_project_wrapper
   PIN vssio
     DIRECTION INOUT ;
     USE GROUND ;
+    PORT
+      LAYER met3 ;
+        RECT  6272.92 -2 6296.82 0.3 ;
+    END
+    PORT
+      LAYER met3 ;
+        RECT  6223.03 -2 6246.93 0.3 ;
+    END
+    PORT
+      LAYER met3 ;
+        RECT  5094.71 4766.33 5118.61 4768.63 ;
+    END
+    PORT
+      LAYER met3 ;
+        RECT  5044.81 4766.33 5068.71 4768.63 ;
+    END
+    PORT
+      LAYER met3 ;
+        RECT  2684.92 -2 2708.82 0.3 ;
+    END
+    PORT
+      LAYER met3 ;
+        RECT  2635.03 -2 2658.93 0.3 ;
+    END
+    PORT
+      LAYER met3 ;
+        RECT  1506.71 4766.33 1530.61 4768.63 ;
+    END
+    PORT
+      LAYER met3 ;
+        RECT  1456.81 4766.33 1480.71 4768.63 ;
+    END
     PORT
       LAYER met5 ;
         RECT  -10.48 4579.75 6765.12 4581.35 ;
@@ -10914,6 +11066,22 @@ MACRO double_wide_openframe_project_wrapper
     DIRECTION INOUT ;
     USE GROUND ;
     PORT
+      LAYER met3 ;
+        RECT  3821.92 -2 3845.82 0.3 ;
+    END
+    PORT
+      LAYER met3 ;
+        RECT  3772.03 -2 3795.93 0.3 ;
+    END
+    PORT
+      LAYER met3 ;
+        RECT  233.92 -2 257.82 0.3 ;
+    END
+    PORT
+      LAYER met3 ;
+        RECT  184.03 -2 207.93 0.3 ;
+    END
+    PORT
       LAYER met5 ;
         RECT  -10.48 4586.35 6765.12 4587.95 ;
         RECT  -10.48 4406.35 6765.12 4407.95 ;
@@ -11016,6 +11184,30 @@ MACRO double_wide_openframe_project_wrapper
   PIN vssa1
     DIRECTION INOUT ;
     USE GROUND ;
+    PORT
+      LAYER met3 ;
+        RECT  6754.33 1917.92 6756.63 1941.82 ;
+    END
+    PORT
+      LAYER met3 ;
+        RECT  6754.33 1868.03 6756.63 1891.93 ;
+    END
+    PORT
+      LAYER met3 ;
+        RECT  6305.71 4766.33 6329.61 4768.63 ;
+    END
+    PORT
+      LAYER met3 ;
+        RECT  6255.81 4766.33 6279.71 4768.63 ;
+    END
+    PORT
+      LAYER met3 ;
+        RECT  2717.71 4766.33 2741.61 4768.63 ;
+    END
+    PORT
+      LAYER met3 ;
+        RECT  2667.81 4766.33 2691.71 4768.63 ;
+    END
     PORT
       LAYER met5 ;
         RECT  -10.48 4592.95 6765.12 4594.55 ;
@@ -11120,6 +11312,14 @@ MACRO double_wide_openframe_project_wrapper
     DIRECTION INOUT ;
     USE POWER ;
     PORT
+      LAYER met3 ;
+        RECT  -2 2254.7 0.3 2278.6 ;
+    END
+    PORT
+      LAYER met3 ;
+        RECT  -2 2204.81 0.3 2228.71 ;
+    END
+    PORT
       LAYER met5 ;
         RECT  -10.48 4596.25 6765.12 4597.85 ;
         RECT  -10.48 4416.25 6765.12 4417.85 ;
@@ -11222,6 +11422,14 @@ MACRO double_wide_openframe_project_wrapper
   PIN vssa2
     DIRECTION INOUT ;
     USE GROUND ;
+    PORT
+      LAYER met3 ;
+        RECT  -2 3977.71 0.3 4001.61 ;
+    END
+    PORT
+      LAYER met3 ;
+        RECT  -2 3927.81 0.3 3951.71 ;
+    END
     PORT
       LAYER met5 ;
         RECT  -10.48 4599.55 6765.12 4601.15 ;
