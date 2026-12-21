@@ -24,11 +24,12 @@ This design was developed in collaboration with BM Labs, with the tapeout sponso
 | [`tb/`](tb/) | Fabric, chip, and standalone regressions |
 | [`librelane/`](librelane/) | Physical flow configuration, pad template, and power routing setup |
 | [`layout/`](layout/) | Routed wrapper views, connectivity checks, and signoff reports |
+| [`documents/`](documents/) | [ReRAM GPIO directions, output enables (OEB), and drive modes (PDF)](documents/DW_OpenFrame_ReRAM_GPIO_Directions.pdf) |
 
-**Layout status.** The published wrapper includes independent scan pads
-and level-shifter muxes from RTL commit `6d83aef`. Detailed routing,
-KLayout DRC, and wrapper LVS passed. Antenna, maximum-slew, and
-maximum-capacitance violations remain open for signoff.
+**Layout status.** The wrapper GDS includes all 52 met3 supply and ground
+access points, independent scan and TM pins, and a level-shifter mux for
+each ReRAM macro. Detailed routing, KLayout DRC, and wrapper LVS passed.
+Antenna, slew, capacitance, and fanout violations remain open for signoff.
 [Wrapper views and verification](layout/december-tapeout.md).
 
 ## FPGA resources
